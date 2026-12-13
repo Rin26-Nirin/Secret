@@ -1,4 +1,4 @@
-// 1. Scroll Reveal Animation (ค่อยๆ โผล่ขึ้นมาตอนไถจอ)
+// 1. Scroll Reveal Animation
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
@@ -9,32 +9,53 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
 
-// 2. Countdown นับถอยหลังสู่วันที่ 14 กุมภาพันธ์ 2027
-function updateCountdown() {
-  const targetDate = new Date('2027-02-14T00:00:00').getTime();
-  const now = new Date().getTime();
-  const diff = targetDate - now;
+// 2. ซองจดหมาย "Love is..." กดเพื่อสลับข้อความหลายใบ
+const envelopeCard = document.getElementById('envelopeCard');
+const letterPaper = document.getElementById('letterPaper');
+const letterContent = document.getElementById('letterContent');
+const noteCounter = document.getElementById('noteCounter');
 
-  if (diff <= 0) {
-    document.getElementById('countdownBox').innerHTML = "<strong>Happy Galentine's Day! ♥</strong>";
-    return;
-  }
+// รินเพิ่มหรือแก้ไขข้อความในรายการนี้ได้เลย
+const loveNotes = [
+  "“Sharing our daily stories across time zones.”",
+  "“Learning cute Spanish words from you every day.”",
+  "“Never running out of things to talk about, even at 2 AM.”",
+  "“Counting the days until I finally get to meet you in person.”",
+  "“Having my favorite person just one message away.”"
+];
+
+let currentNoteIdx = 0;
+noteCounter.textContent = `1 / ${loveNotes.length}`;
+
+envelopeCard.addEventListener('click', () => {
+  letterPaper.classList.add('switching');
+  setTimeout(() => {
+    currentNoteIdx = (currentNoteIdx + 1) % loveNotes.length;
+    letterContent.textContent = loveNotes[currentNoteIdx];
+    noteCounter.textContent = `${currentNoteIdx + 1} / ${loveNotes.length}`;
+    letterPaper.classList.remove('switching');
+  }, 220);
+});
+
+// 3. นับจำนวนวันที่คุยกันมาตั้งแต่วันที่ 31 ตุลาคม 2026
+function updateDaysTogether() {
+  const startDate = new Date('2026-10-31T00:00:00').getTime();
+  const now = new Date().getTime();
+  const diff = Math.max(0, now - startDate);
 
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const mins = Math.floor((diff / 1000 / 60) % 60);
-  const secs = Math.floor((diff / 1000) % 60);
 
-  document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-  document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-  document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-  document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+  document.getElementById('togetherDays').textContent = days;
+  document.getElementById('togetherHours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('togetherMins').textContent = String(mins).padStart(2, '0');
 }
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
+setInterval(updateDaysTogether, 60000);
+updateDaysTogether();
 
-// 3. แผ่น CD หมุนเล่นเสียงเปียโนเบาๆ (Web Audio API)
+// 4. แผ่น CD หมุนเล่นเสียงเปียโนเบาๆ
 const cdPlayer = document.getElementById('cdPlayer');
 const cdDisc = document.getElementById('cdDisc');
 const cdHint = document.getElementById('cdHint');
@@ -78,7 +99,7 @@ cdPlayer.addEventListener('click', () => {
   }
 });
 
-// 4. ปุ่มตอบรับท้ายหนังสือพิมพ์ (YES / NO)
+// 5. ปุ่มตอบรับท้ายหนังสือพิมพ์ (YES / NO)
 const yesBtn = document.getElementById('yesBtn');
 const noBtn = document.getElementById('noBtn');
 const rsvpStatus = document.getElementById('rsvpStatus');
@@ -100,8 +121,8 @@ noBtn.addEventListener('click', () => {
 
 yesBtn.addEventListener('click', () => {
   noBtn.style.display = 'none';
-  yesBtn.textContent = 'ACCEPTED! ♥';
-  rsvpStatus.textContent = "Yay!! It's a Galentine's date! Screenshot this & send it to me 💌";
+  yesBtn.textContent = 'YES, OFFICIALLY YOURS ♥';
+  rsvpStatus.textContent = "Yay!! Screenshot this & send it to me 💌";
 
   for (let i = 0; i < 20; i++) {
     setTimeout(spawnHeart, i * 90);
@@ -111,7 +132,7 @@ yesBtn.addEventListener('click', () => {
 function spawnHeart() {
   const heart = document.createElement('div');
   heart.className = 'floating-heart';
-  const icons = ['♥', '💌', '✨', '🌸'];
+  const icons = ['♥', '💌', '✨', '🥀'];
   heart.textContent = icons[Math.floor(Math.random() * icons.length)];
   heart.style.left = Math.random() * 88 + 4 + 'vw';
   heart.style.bottom = '10vh';

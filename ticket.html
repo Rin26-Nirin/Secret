@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Be Mine Ticket 🎟️</title>
+  <title>Be Mine Ticket</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
 
     <!-- กล่องกติกาเวลาไทยให้เอเลน่าอ่านก่อนฉีก -->
     <div class="rule-banner">
-      <strong>⏳ READ BEFORE YOU TEAR (THAILAND TIME • UTC+7)</strong>
+      <strong>READ BEFORE YOU TEAR (THAILAND TIME • UTC+7)</strong>
       <p>
         The exact moment you tear this ticket becomes our official anniversary.<br>
         • Tear <b>before 00:00 TH time</b> → <b>Dec 31</b> (matches our Oct 31 start!)<br>
@@ -56,32 +56,22 @@
         </div>
       </div>
 
-      <!-- รอยปรุ + กรรไกรแนวนอนชี้ไปทางขวามือ -->
+      <!-- รอยปรุ + ข้อความเล็กๆ เหนือรอยปรุ (ลากนิ้วจากซ้ายไปขวาบนโซนนี้ได้เลย) -->
       <div class="tear-zone" id="tearZone">
+        <span class="tear-hint-label">tear here • left to right</span>
+
         <div class="notch notch-left"></div>
-        <div class="perforation-line">
-          <div class="tear-progress" id="tearProgress"></div>
+        <div class="tear-track">
+          <div class="perf-base"></div>
+          <div class="perf-torn-mask" id="perfTornMask"></div>
+          <div class="tear-cursor" id="tearCursor"></div>
         </div>
         <div class="notch notch-right"></div>
-
-          <div class="swipe-handle" id="swipeHandle" aria-label="Swipe right to tear">
-          <!-- กรรไกรวินเทจลายเส้นโค้งนุ่มๆ ชี้ไปทางขวา -->
-          <svg class="scissors-svg" viewBox="0 0 72 28" width="54" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <!-- ห่วงจับด้านซ้ายทรงหยดน้ำวินเทจ -->
-            <path d="M13,7.5 C9.5,3.5 4,5.5 4.5,9.5 C5,12.5 10,12.5 14,11.5" stroke-width="2" />
-            <path d="M13,20.5 C9.5,24.5 4,22.5 4.5,18.5 C5,15.5 10,15.5 14,16.5" stroke-width="2" />
-            <!-- ใบมีดกรรไกรโค้งเรียวชี้ไปทางขวา -->
-            <path d="M14,11.5 L64,21.5" stroke-width="2.1" />
-            <path d="M14,16.5 L64,6.5" stroke-width="2.1" />
-            <!-- หมุดตรงกลาง -->
-            <circle cx="31" cy="14" r="1.8" fill="var(--paper-light)" stroke="currentColor" stroke-width="1.6" />
-          </svg>
-        </div>
       </div>
 
-      <!-- ส่วนหางตั๋วด้านล่าง (ตอนยังไม่ฉีก) -->
+      <!-- ส่วนหางตั๋วด้านล่าง (ค่อยๆ แยกหลุดตามแรงลาก) -->
       <div class="ticket-stub-bottom" id="ticketStub">
-        <div class="stub-border">
+        <div class="stub-border" id="stubBorder">
           <span class="stub-badge">UNCLAIMED STUB</span>
           <h2 class="stub-title">Official Girlfriend Pass</h2>
           <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
@@ -92,17 +82,17 @@
             <small class="stamp-tz">Thailand Time (UTC+7)</small>
           </div>
 
-          <p class="stub-footer">Tear above to lock in our date ♥</p>
+          <p class="stub-footer">Tear above to lock in our date</p>
         </div>
       </div>
 
     </div>
   </main>
 
-  <!-- โมดอลหางตั๋วที่เด้งขึ้นมาข้างหน้าหลังฉีกขาด (รินแก้ข้อความส่วนตัวใน .popup-custom-note ทีหลังได้เลย) -->
+  <!-- การ์ดหางตั๋วที่เด้งขึ้นมาอยู่ด้านหน้าจอหลังฉีกขาดจนหมด -->
   <div class="claimed-overlay" id="claimedOverlay" aria-hidden="true">
     <div class="claimed-card" id="claimedCard">
-      <div class="claimed-top-ribbon">RESERVED FOR ELENA ♥</div>
+      <div class="claimed-top-ribbon">RESERVED FOR ELENA</div>
       <span class="claimed-badge">OFFICIALLY ACCEPTED</span>
       <h2 class="claimed-title">Official Girlfriend Pass</h2>
       <p class="claimed-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
@@ -118,7 +108,7 @@
         <p>[YOUR MESSAGE FOR ELENA HERE — Edit this text later whenever you're ready.]</p>
       </div>
 
-      <p class="claimed-save-hint">Screenshot this ticket &amp; send it to Nirin 💌</p>
+      <p class="claimed-save-hint">Screenshot this ticket &amp; send it to Nirin</p>
       <button type="button" class="btn-close-popup" id="closePopupBtn">View on Ticket</button>
     </div>
   </div>

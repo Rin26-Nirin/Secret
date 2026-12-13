@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be Mine Ticket 🎟️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ticket.css" />
+</head>
+<body>
+
+  <main class="ticket-stage">
+    <a href="index.html" class="back-link">← Back to letter</a>
+
+    <!-- กล่องกติกาเวลาไทยให้เอเลน่าอ่านก่อนฉีก -->
+    <div class="rule-banner">
+      <strong>⏳ READ BEFORE YOU TEAR (THAILAND TIME • UTC+7)</strong>
+      <p>
+        The exact moment you tear this ticket becomes our official anniversary.<br>
+        • Tear <b>before 00:00 TH time</b> → <b>Dec 31</b> (matches our Oct 31 start!)<br>
+        • Wait until <b>after 00:00 TH time</b> → <b>Jan 1</b> (a brand new year!)
+      </p>
+    </div>
+
+    <!-- ตัวตั๋วใบหลัก -->
+    <div class="ticket-container" id="ticketContainer">
+
+      <!-- ส่วนบนของตั๋ว (Main Ticket Body) -->
+      <div class="ticket-top">
+        <div class="tent-stripes"></div>
+        <div class="ticket-inner-border">
+
+          <div class="barcode-wrap">
+            <div class="barcode-bars"></div>
+            <span class="barcode-num">31-10-2026-ELENA</span>
+          </div>
+
+          <div class="admit-row">
+            <span>♥ ADMIT ONE ♥</span>
+            <small>TO BE USED ONCE, TO OFFICIALLY BE MINE</small>
+          </div>
+
+          <div class="hero-title-wrap">
+            <h1 class="hero-title">BE MINE</h1>
+            <p class="hero-sub">Nirin & Elena • Limited Edition Pass</p>
+          </div>
+
+          <!-- ลายดาวแฉกวินเทจ -->
+          <div class="starburst">✦</div>
+
+          <p class="fine-print">
+            Valid across time zones from Thailand to Spain. Once torn, this pass cannot be undone—and officially makes you my girlfriend.
+          </p>
+        </div>
+      </div>
+
+      <!-- รอยปรุ + แถบลากนิ้วฉีก (Interactive Perforation) -->
+      <div class="tear-zone" id="tearZone">
+        <div class="notch notch-left"></div>
+        <div class="perforation-line">
+          <div class="tear-progress" id="tearProgress"></div>
+        </div>
+        <div class="notch notch-right"></div>
+
+        <div class="swipe-handle" id="swipeHandle">
+          <span class="scissors">✂</span>
+          <span class="swipe-text" id="swipeText">SWIPE RIGHT TO TEAR →</span>
+        </div>
+      </div>
+
+      <!-- ส่วนหางตั๋ว (Ticket Stub ที่จะหลุดออกมาเก็บไว้) -->
+      <div class="ticket-stub-bottom" id="ticketStub">
+        <div class="stub-border">
+          <span class="stub-badge" id="stubBadge">UNCLAIMED STUB</span>
+          <h2 class="stub-title">Official Girlfriend Pass</h2>
+          <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
+
+          <div class="stamp-box" id="stampBox">
+            <span class="stamp-label">OFFICIAL ANNIVERSARY</span>
+            <strong class="stamp-date" id="stampDate">WAITING FOR YOUR TEAR...</strong>
+            <small class="stamp-tz" id="stampTz">Thailand Time (UTC+7)</small>
+          </div>
+
+          <p class="stub-footer" id="stubFooter">Tear above to lock in our date ♥</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="ticket.js"></script>
+</body>
+</html>

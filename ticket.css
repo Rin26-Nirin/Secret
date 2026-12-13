@@ -83,7 +83,6 @@ body {
   overflow: hidden;
   position: relative;
   padding: 14px;
-  border-bottom: none;
 }
 
 /* ลายเต็นท์ละครสัตว์ด้านบน */
@@ -100,7 +99,7 @@ body {
     var(--paper-light) 18px,
     var(--paper-light) 36px
   );
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .ticket-inner-border {
@@ -112,7 +111,6 @@ body {
   position: relative;
 }
 
-/* บาร์โค้ดจำลอง */
 .barcode-wrap {
   margin-bottom: 14px;
 }
@@ -190,19 +188,19 @@ body {
   color: #5c473f;
 }
 
-/* --- รอยปรุฉีกตั๋ว --- */
+/* --- รอยปรุวินเทจ + ข้อความบนเส้นปะ --- */
 .tear-zone {
   background: var(--paper-light);
-  height: 54px;
+  min-height: 68px;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 22px;
+  padding: 10px 22px 12px;
   touch-action: pan-y;
 }
 
-/* รอยเว้าครึ่งวงกลมซ้าย-ขวา */
 .notch {
   position: absolute;
   width: 26px;
@@ -223,7 +221,8 @@ body {
   left: 16px;
   right: 16px;
   height: 2px;
-  border-top: 2.5px dashed var(--beige-warm);
+  border-top: 2.5px dashed var(--wine-mid);
+  opacity: 0.55;
   transform: translateY(-50%);
   z-index: 1;
 }
@@ -236,21 +235,37 @@ body {
   transition: width 0.05s linear;
 }
 
+.perf-caption {
+  position: relative;
+  z-index: 2;
+  font-family: 'Caveat', cursive;
+  font-size: 15px;
+  color: var(--wine-mid);
+  background: var(--paper-light);
+  padding: 0 8px;
+  margin-bottom: 6px;
+  letter-spacing: 0.4px;
+}
+
+/* ป้ายลากฉีกแบบวินเทจ (กรอบตั๋วเก่า เส้นคู่ ไม่เป็นปุ่มแคปซูลสมัยใหม่) */
 .swipe-handle {
   position: relative;
   z-index: 2;
-  background: var(--wine-dark);
-  color: var(--cream-soft);
-  padding: 7px 16px;
-  border-radius: 20px;
+  background: var(--cream-soft);
+  color: var(--wine-dark);
+  padding: 5px 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--wine-dark);
+  outline: 1px dashed var(--wine-mid);
+  outline-offset: -4px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1.4px;
   cursor: grab;
-  box-shadow: 0 4px 12px rgba(86, 28, 36, 0.35);
+  box-shadow: 0 3px 8px rgba(43, 24, 27, 0.22);
   transition: transform 0.15s ease, opacity 0.3s ease;
 }
 
@@ -258,22 +273,11 @@ body {
   cursor: grabbing;
 }
 
-.scissors {
-  font-size: 15px;
-}
-
 /* --- ส่วนหางตั๋วด้านล่าง --- */
 .ticket-stub-bottom {
   background: var(--cream-soft);
   border-radius: 0 0 12px 12px;
   padding: 0 14px 14px;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ticket-stub-bottom.torn {
-  transform: translateY(22px) rotate(-2deg);
-  border-radius: 10px;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
 }
 
 .stub-border {
@@ -281,11 +285,6 @@ body {
   border-top: none;
   padding: 14px 12px 16px;
   text-align: center;
-  transition: border 0.4s ease;
-}
-
-.ticket-stub-bottom.torn .stub-border {
-  border-top: 2px dashed var(--wine-dark);
 }
 
 .stub-badge {
@@ -296,13 +295,8 @@ body {
   font-weight: 700;
   letter-spacing: 1.5px;
   padding: 3px 10px;
-  border-radius: 4px;
+  border-radius: 3px;
   margin-bottom: 6px;
-}
-
-.ticket-stub-bottom.torn .stub-badge {
-  background: var(--wine-dark);
-  color: var(--cream-soft);
 }
 
 .stub-title {
@@ -321,7 +315,7 @@ body {
 .stamp-box {
   background: var(--paper-light);
   border: 1.5px solid var(--wine-mid);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 10px 8px;
   margin-bottom: 10px;
 }
@@ -336,7 +330,7 @@ body {
 
 .stamp-date {
   display: block;
-  font-size: 17px;
+  font-size: 16px;
   color: var(--wine-dark);
   margin: 3px 0;
   letter-spacing: 0.5px;
@@ -352,6 +346,144 @@ body {
   font-family: 'Caveat', cursive;
   font-size: 19px;
   color: var(--wine-dark);
+}
+
+/* --- การ์ดหางตั๋วเด้งขึ้นมาข้างหน้าหลังฉีก --- */
+.claimed-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 8, 11, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.claimed-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.claimed-card {
+  width: 100%;
+  max-width: 350px;
+  background: var(--paper-light);
+  border: 2px solid var(--wine-dark);
+  outline: 2px dashed var(--wine-mid);
+  outline-offset: -7px;
+  border-radius: 10px;
+  padding: 24px 20px 22px;
+  text-align: center;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+  transform: translateY(42px) scale(0.88) rotate(-2deg);
+  transition: transform 0.5s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+.claimed-overlay.show .claimed-card {
+  transform: translateY(0) scale(1) rotate(-0.8deg);
+}
+
+.claimed-top-ribbon {
+  display: inline-block;
+  background: var(--wine-dark);
+  color: var(--cream-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  padding: 4px 12px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+
+.claimed-badge {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--wine-mid);
+  margin-bottom: 2px;
+}
+
+.claimed-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--wine-dark);
+  line-height: 1.1;
+}
+
+.claimed-names {
+  font-size: 14.5px;
+  color: #4f3b35;
+  margin: 4px 0 14px;
+}
+
+.claimed-time-box {
+  background: var(--cream-soft);
+  border: 1.5px solid var(--wine-dark);
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 14px;
+}
+
+.claimed-time-label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--wine-mid);
+}
+
+.claimed-time-value {
+  display: block;
+  font-size: 18px;
+  color: var(--wine-dark);
+  margin: 3px 0;
+  letter-spacing: 0.6px;
+}
+
+.claimed-tz-note {
+  display: block;
+  font-size: 11px;
+  color: #6b5349;
+}
+
+/* กล่องข้อความเพิ่มเติมที่รินเอาไว้แก้ทีหลัง */
+.popup-custom-note {
+  background: rgba(199, 183, 163, 0.25);
+  border-left: 3px solid var(--wine-mid);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  text-align: left;
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--wine-dark);
+}
+
+.claimed-save-hint {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: var(--wine-mid);
+  margin-bottom: 12px;
+}
+
+.btn-close-popup {
+  background: var(--wine-dark);
+  color: var(--cream-soft);
+  border: none;
+  padding: 8px 18px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 /* หัวใจลอยตอนฉีกสำเร็จ */

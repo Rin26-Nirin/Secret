@@ -3,489 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For You 💌</title>
+  <title>For Elena 💌</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #cde3eb 0%, #bdd8e4 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Patrick Hand', cursive;
-      overflow-x: hidden;
-      padding: 20px;
-    }
-
-    .scene {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      height: 500px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-    }
-
-    /* กระดาษโน้ตสมุดมีเส้น */
-    .notebook-paper {
-      position: absolute;
-      bottom: 140px;
-      width: 310px;
-      min-height: 240px;
-      background-color: #fdfdfd;
-      background-image: 
-        linear-gradient(90deg, transparent 38px, #f2a6a6 38px, #f2a6a6 40px, transparent 40px),
-        repeating-linear-gradient(#fdfdfd 0px, #fdfdfd 27px, #d3e0ea 28px);
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-      padding: 22px 20px 28px 50px;
-      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-      transform: translateY(110px) scale(0.95);
-      opacity: 0;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .scene.open .notebook-paper {
-      transform: translateY(-95px) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    /* รูเจาะกระดาษด้านซ้าย */
-    .holes {
-      position: absolute;
-      left: 12px;
-      top: 18px;
-      bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .hole {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #c5dce6;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
-    }
-
-    .note-text {
-      font-family: 'Caveat', cursive;
-      font-size: 26px;
-      line-height: 28px;
-      color: #2c4c7c;
-      margin-bottom: 14px;
-    }
-
-    .choice-row {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      margin-bottom: 16px;
-      position: relative;
-      height: 36px;
-    }
-
-    .btn-choice {
-      font-family: 'Caveat', cursive;
-      font-size: 25px;
-      font-weight: 700;
-      background: none;
-      border: 2px dashed transparent;
-      border-radius: 12px;
-      padding: 2px 12px;
-      cursor: pointer;
-      color: #2c4c7c;
-      transition: all 0.2s ease;
-    }
-
-    .btn-yes:hover, .btn-yes.selected {
-      border-color: #e06377;
-      color: #d64161;
-      background: rgba(255, 220, 226, 0.4);
-      transform: scale(1.08);
-    }
-
-    .btn-no {
-      position: relative;
-    }
-
-    .sub-note {
-      font-family: 'Caveat', cursive;
-      font-size: 22px;
-      line-height: 28px;
-      color: #2c4c7c;
-      transition: opacity 0.3s ease;
-    }
-
-    /* กล่องเทปคาสเซ็ตต์ใส */
-    .cassette-case {
-      position: relative;
-      width: 350px;
-      height: 230px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(240,245,248,0.45));
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      border-radius: 10px;
-      box-shadow: 
-        0 15px 30px rgba(0, 0, 0, 0.15),
-        inset 0 0 15px rgba(255, 255, 255, 0.8);
-      z-index: 2;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .cassette-case:active {
-      transform: scale(0.99);
-    }
-
-    /* แสงสะท้อนพลาสติกบนกล่อง */
-    .cassette-case::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 18px;
-      right: 18px;
-      height: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.7);
-      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
-      border-radius: 6px 6px 0 0;
-      pointer-events: none;
-    }
-
-    /* กระดาษปกด้านในกล่องเทป */
-    .j-card {
-      background: #f7f4ef;
-      width: 100%;
-      height: 100%;
-      border-radius: 4px;
-      box-shadow: inset 0 0 6px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 12px 14px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* ของตกแต่ง 3 ชิ้นตรงกลาง */
-    .trinkets {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .trinket-item {
-      font-size: 46px;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.18));
-      transition: transform 0.3s ease;
-      user-select: none;
-    }
-
-    .cassette-case:hover .trinket-item {
-      transform: translateY(-3px) rotate(4deg);
-    }
-
-    /* ซองจดหมายหัวใจตรงกลาง */
-    .envelope-box {
-      width: 78px;
-      height: 52px;
-      background: #efe7d6;
-      border-radius: 3px;
-      position: relative;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .envelope-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      border-left: 39px solid transparent;
-      border-right: 39px solid transparent;
-      border-top: 28px solid #e3d7c1;
-    }
-
-    .heart-seal {
-      position: relative;
-      z-index: 2;
-      font-size: 18px;
-      color: #c94a38;
-      margin-top: 4px;
-    }
-
-    /* แถบเทคนิค A / B แบบตลับเทป */
-    .tape-specs {
-      display: flex;
-      justify-content: space-between;
-      font-family: sans-serif;
-      font-size: 8px;
-      color: #555;
-      border-top: 1px solid #dcd6cc;
-      border-bottom: 1px solid #dcd6cc;
-      padding: 4px 2px;
-      letter-spacing: 0.4px;
-    }
-
-    .spec-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .badge-ab {
-      background: #333;
-      color: #fff;
-      font-weight: bold;
-      padding: 1px 4px;
-      border-radius: 2px;
-    }
-
-    /* ชื่อเพลงด้านล่าง */
-    .song-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dotted #b8b0a4;
-      padding-bottom: 3px;
-      margin-top: 2px;
-    }
-
-    .song-title {
-      font-family: 'Caveat', cursive;
-      font-size: 19px;
-      color: #2c4c7c;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 265px;
-    }
-
-    .play-btn {
-      background: #2c4c7c;
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 24px;
-      height: 24px;
-      font-size: 11px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .hint-text {
-      margin-top: 16px;
-      font-size: 16px;
-      color: #4a6b7c;
-      opacity: 0.85;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
-    }
-
-    /* หัวใจลอยตอนกด Yes */
-    .floating-heart {
-      position: fixed;
-      font-size: 24px;
-      pointer-events: none;
-      animation: floatUp 2.5s ease-out forwards;
-      z-index: 99;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 1; }
-      100% { transform: translateY(-280px) scale(1.4); opacity: 0; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="scene" id="scene">
-    <!-- กระดาษโน้ตที่เด้งขึ้นมา -->
-    <div class="notebook-paper" id="notebook">
-      <div class="holes">
-        <div class="hole"></div>
-        <div class="hole"></div>
-        <div class="hole"></div>
-        <div class="hole"></div>
-        <div class="hole"></div>
-      </div>
+  <main class="page-wrapper">
 
-      <div class="note-text">will you be mine??</div>
+    <!-- SECTION 1: เปิดเรื่องโทนครีม (Scrapbook Header) -->
+    <section class="cream-header">
+      <p class="tiny-tag">open this slowly...</p>
+      <h1 class="main-title">
+        <span class="script-word">For my</span>
+        <span class="badge-heart">favorite</span>
+        <span class="script-word">Elena</span>
+      </h1>
 
-      <div class="choice-row">
-        <button class="btn-choice btn-yes" id="yesBtn">Yes</button>
-        <span style="color:#2c4c7c; font-family:'Caveat',cursive; font-size:22px;">or</span>
-        <button class="btn-choice btn-no" id="noBtn">No</button>
-      </div>
-
-      <div class="sub-note" id="subNote">
-        If you said No, I'd probably just<br>go sit somewhere and cry 💔
-      </div>
-    </div>
-
-    <!-- กล่องเทปคาสเซ็ตต์ -->
-    <div class="cassette-case" id="cassetteCase">
-      <div class="j-card">
-        <div class="trinkets">
-          <div class="trinket-item" style="filter: sepia(0.35) hue-rotate(-15deg);">🌺</div>
-          <div class="envelope-box">
-            <span class="heart-seal">❤️</span>
-          </div>
-          <div class="trinket-item">🍁</div>
+      <div class="polaroid-duo">
+        <div class="polaroid tilt-left">
+          <!-- เปลี่ยน src เป็นลิงก์รูปของรินได้เลย -->
+          <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=400&q=80" alt="Memory 1" />
+          <span>Thailand 🇹🇭</span>
         </div>
-
-        <div class="tape-specs">
-          <div class="spec-group">
-            <span class="badge-ab">A</span>
-            <span>DATE/TIME &nbsp; NOICE REDUCTION □ON □OFF</span>
-          </div>
-          <div class="spec-group">
-            <span class="badge-ab">B</span>
-            <span>□ON □OFF</span>
-          </div>
-        </div>
-
-        <div class="song-bar">
-          <div class="song-title" id="songTitle">All I Ever Need - Mixtape ✨</div>
-          <button class="play-btn" id="playBtn" title="Play melody">▶</button>
+        <div class="plus-sign">+</div>
+        <div class="polaroid tilt-right">
+          <!-- เปลี่ยน src เป็นลิงก์รูปของเอเลน่าหรือรูปแทนได้เลย -->
+          <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80" alt="Memory 2" />
+          <span>Spain 🇪🇸</span>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="hint-text" id="hintText">แตะที่กล่องเทปเพื่อเปิดอ่านโน้ต 💌</div>
+      <p class="subtitle-note">
+        Even miles apart, talking to you every day became my favorite part of the routine.
+      </p>
 
-  <script>
-    const scene = document.getElementById('scene');
-    const cassetteCase = document.getElementById('cassetteCase');
-    const yesBtn = document.getElementById('yesBtn');
-    const noBtn = document.getElementById('noBtn');
-    const subNote = document.getElementById('subNote');
-    const hintText = document.getElementById('hintText');
-    const playBtn = document.getElementById('playBtn');
+      <!-- ขอบหยักลูกไม้รอยต่อระหว่างสีครีมกับสีแดง -->
+      <div class="scallop-divider"></div>
+    </section>
 
-    let isOpen = false;
-    let noCount = 0;
+    <!-- SECTION 2: โซนสีแดงเข้ม (Red String & Memories) -->
+    <section class="red-story">
+      <!-- เส้นด้ายสีขาวโค้งๆ ด้านหลัง -->
+      <svg class="red-string-bg" viewBox="0 0 400 950" preserveAspectRatio="none">
+        <path d="M 60,0 C 320,120 40,260 280,380 C 390,440 40,560 220,700 C 340,790 80,880 200,950"
+              fill="none" stroke="rgba(255,248,240,0.45)" stroke-width="1.8" stroke-dasharray="4 3" />
+      </svg>
 
-    // เปิด/ปิดกล่องเทป
-    cassetteCase.addEventListener('click', (e) => {
-      if (e.target === playBtn) return;
-      isOpen = !isOpen;
-      scene.classList.toggle('open', isOpen);
-      hintText.textContent = isOpen ? 'เลือกคำตอบด้านบนได้เลย ✨' : 'แตะที่กล่องเทปเพื่อเปิดอ่านโน้ต 💌';
-    });
+      <!-- บล็อกที่ 1: จุดเริ่มต้น -->
+      <div class="story-block fade-up">
+        <h2 class="script-heading">How it all started...</h2>
+        <p class="story-text">
+          From random chats about food, late nights, and little Spanish phrases—somehow we never ran out of things to say.
+        </p>
 
-    // ลูกเล่นปุ่ม No ขยับหนี + เปลี่ยนข้อความ
-    const pleadingTexts = [
-      "Are you sure?? 🥺",
-      "Think again pleaseee 💔",
-      "Button broken, try 'Yes' instead! 👉👈"
-    ];
+        <div class="sticker-card">
+          <div class="sticker-top">Love is...</div>
+          <div class="sticker-illustration">
+            <!-- ซองจดหมายวินเทจ -->
+            <svg viewBox="0 0 120 80" width="110" height="74">
+              <rect x="6" y="8" width="108" height="64" rx="4" fill="#f5ede0" stroke="#d8cbb8" stroke-width="1.5" />
+              <path d="M6,8 L60,46 L114,8" fill="#eae0cf" stroke="#d8cbb8" stroke-width="1.5" />
+              <path d="M60,36 C55,28 45,32 45,40 C45,48 60,56 60,56 C60,56 75,48 75,40 C75,32 65,28 60,36 Z" fill="#b8292f" />
+            </svg>
+          </div>
+          <div class="sticker-caption">sharing our daily stories across time zones</div>
+        </div>
+      </div>
 
-    noBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const randomX = (Math.random() - 0.5) * 90;
-      const randomY = (Math.random() - 0.5) * 40;
-      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
-      
-      subNote.innerHTML = pleadingTexts[noCount % pleadingTexts.length];
-      noCount++;
-    });
+      <!-- บล็อกที่ 2: I remember... + แผ่นซีดีเล่นเพลง -->
+      <div class="story-block fade-up">
+        <h2 class="serif-caps">I REMEMBER...</h2>
 
-    // กด Yes แล้วปล่อยหัวใจลอยฟุ้ง
-    yesBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      yesBtn.classList.add('selected');
-      noBtn.style.display = 'none';
-      subNote.innerHTML = "Yay!! You just made me the happiest person ever 🥰💖";
-      hintText.textContent = "❤️";
+        <div class="memory-row">
+          <div class="cd-player-box" id="cdPlayer" title="Tap to play music">
+            <div class="cd-disc" id="cdDisc">
+              <div class="cd-label">OUR<br>VIBE</div>
+              <div class="cd-hole"></div>
+            </div>
+            <span class="cd-hint" id="cdHint">Tap CD to play ♪</span>
+          </div>
 
-      for (let i = 0; i < 18; i++) {
-        setTimeout(() => createHeart(), i * 100);
-      }
-    });
+          <div class="memory-quotes">
+            <p>“...how easy it felt talking to you from day one.”</p>
+            <p>“...teaching me Spanish words and laughing at our routines.”</p>
+            <p>“...waiting for the day we finally meet in person.”</p>
+          </div>
+        </div>
+      </div>
 
-    function createHeart() {
-      const heart = document.createElement('div');
-      heart.className = 'floating-heart';
-      const emojis = ['❤️', '💖', '💌', '✨', '🌸'];
-      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      heart.style.left = Math.random() * 85 + 5 + 'vw';
-      heart.style.bottom = '15vh';
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 2500);
-    }
+      <!-- บล็อกที่ 3: ปฏิทินและตัวนับถอยหลัง -->
+      <div class="calendar-card fade-up">
+        <div class="cal-header">February 2027</div>
+        <div class="cal-grid">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+          <span class="circled-date">14</span>
+          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+          <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+        </div>
 
-    // เครื่องเล่นเมโลดี้เปียโนเบาๆ (ไม่ต้องใช้ไฟล์เสียงภายนอก)
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyTimer = null;
+        <div class="countdown-wrapper">
+          <p class="countdown-label">Counting down to Galentine's Day</p>
+          <div class="countdown-pill" id="countdownBox">
+            <div><strong id="cdDays">00</strong><small>days</small></div>
+            <span>:</span>
+            <div><strong id="cdHours">00</strong><small>hours</small></div>
+            <span>:</span>
+            <div><strong id="cdMins">00</strong><small>mins</small></div>
+            <span>:</span>
+            <div><strong id="cdSecs">00</strong><small>secs</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
-    let noteIndex = 0;
+    <!-- SECTION 3: หนังสือพิมพ์วินเทจ The Galentine Mail -->
+    <section class="newspaper-section fade-up">
+      <article class="newspaper-sheet">
+        <header class="news-top-meta">
+          <span>St. Valentine's Day:<br>February 14th<br>Special Edition</span>
+          <h2 class="news-masthead">The Galentine Mail</h2>
+          <span class="right-meta">Delivered by<br>Rin's Post Office<br>Special Dispatch</span>
+        </header>
 
-    function playNote(freq) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.8);
-    }
+        <div class="news-banner">
+          SPECIAL EDITION • SPECIAL EDITION • SPECIAL EDITION • SPECIAL EDITION
+        </div>
 
-    playBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isPlaying) {
-        clearInterval(melodyTimer);
-        playBtn.textContent = '▶';
-        isPlaying = false;
-      } else {
-        isPlaying = true;
-        playBtn.textContent = '❚❚';
-        playNote(notes[noteIndex % notes.length]);
-        noteIndex++;
-        melodyTimer = setInterval(() => {
-          playNote(notes[noteIndex % notes.length]);
-          noteIndex++;
-        }, 550);
-      }
-    });
-  </script>
+        <div class="news-headline">
+          <span class="headline-top">WILL YOU BE MY</span>
+          <span class="headline-script">Galentine?</span>
+        </div>
+
+        <div class="hearts-divider">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
+
+        <div class="news-subhead">
+          WE'RE INVITING YOU TO AN ONLINE GALENTINE'S DATE. WILL YOU COME?
+        </div>
+
+        <div class="news-middle-grid">
+          <div class="ticket-stub">
+            <div class="ticket-time">ANYTIME<br>YOUR CALL</div>
+            <div class="ticket-info">
+              <strong>Galentine's Date</strong>
+              <small>GIRLIES ONLY • ONLINE</small>
+            </div>
+          </div>
+
+          <div class="news-photo">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80" alt="Cheers" />
+          </div>
+        </div>
+
+        <h3 class="news-section-title">WHY WE'RE HOSTING THIS?</h3>
+
+        <div class="news-columns">
+          <p>
+            We're hosting this Galentine's celebration to honor friendship, late-night laughs, and having someone as wonderful as you in my corner.
+          </p>
+          <p>
+            Even though we haven't met face-to-face yet, celebrating you and the bond we share across the distance makes this day unforgettable!
+          </p>
+        </div>
+
+        <!-- โซนกดตอบรับท้ายหนังสือพิมพ์ -->
+        <div class="rsvp-box" id="rsvpBox">
+          <p class="rsvp-prompt">Official Reply Slip — Tick your answer:</p>
+          <div class="rsvp-buttons">
+            <button class="btn-news btn-yes" id="yesBtn">YES, OF COURSE! ♥</button>
+            <button class="btn-news btn-no" id="noBtn">No</button>
+          </div>
+          <p class="rsvp-status" id="rsvpStatus"></p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>

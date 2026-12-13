@@ -2,9 +2,9 @@ const tearZone = document.getElementById('tearZone');
 const swipeHandle = document.getElementById('swipeHandle');
 const tearProgress = document.getElementById('tearProgress');
 const ticketStub = document.getElementById('ticketStub');
-const stubBadge = document.getElementById('stubBadge');
-const stampDate = document.getElementById('stampDate');
-const stubFooter = document.getElementById('stubFooter');
+const claimedOverlay = document.getElementById('claimedOverlay');
+const claimedTimestamp = document.getElementById('claimedTimestamp');
+const closePopupBtn = document.getElementById('closePopupBtn');
 
 let isDragging = false;
 let startX = 0;
@@ -70,11 +70,19 @@ function completeTear() {
   swipeHandle.style.opacity = '0';
   swipeHandle.style.pointerEvents = 'none';
 
-  // แยกหางตั๋วออกและประทับตราเวลาไทย
-  ticketStub.classList.add('torn');
-  stubBadge.textContent = 'OFFICIALLY ACCEPTED ♥';
-  stampDate.textContent = getThailandTimestamp();
-  stubFooter.textContent = 'Screenshot this stub & send it to Nirin 💌';
+  const ts = getThailandTimestamp();
+  claimedTimestamp.textContent = ts;
+
+  // อัปเดตส่วนหางตั๋วด้านล่างด้วย
+  ticketStub.querySelector('.stub-badge').textContent = 'OFFICIALLY ACCEPTED ♥';
+  ticketStub.querySelector('.stamp-date').textContent = ts;
+  ticketStub.querySelector('.stub-footer').textContent = 'Accepted & claimed ♥';
+
+  // เด้งการ์ดหางตั๋วขึ้นมาข้างหน้าหลังฉีกขาด
+  setTimeout(() => {
+    claimedOverlay.classList.add('show');
+    claimedOverlay.setAttribute('aria-hidden', 'false');
+  }, 240);
 
   for (let i = 0; i < 24; i++) {
     setTimeout(spawnHeart, i * 85);
@@ -110,7 +118,6 @@ function handleEnd() {
   }
 }
 
-// รองรับทั้งการใช้นิ้วปาดบน iPhone/iPad และเมาส์บนคอม
 tearZone.addEventListener('touchstart', (e) => handleStart(e.touches[0].clientX), { passive: true });
 tearZone.addEventListener('touchmove', (e) => handleMove(e.touches[0].clientX), { passive: true });
 tearZone.addEventListener('touchend', handleEnd);
@@ -119,11 +126,15 @@ tearZone.addEventListener('mousedown', (e) => handleStart(e.clientX));
 window.addEventListener('mousemove', (e) => handleMove(e.clientX));
 window.addEventListener('mouseup', handleEnd);
 
-// เผื่อผู้ใช้แตะย้ำๆ แทนการลาก
 swipeHandle.addEventListener('click', () => {
   if (!isTorn && currentPercent < 10) {
     completeTear();
   }
+});
+
+closePopupBtn.addEventListener('click', () => {
+  claimedOverlay.classList.remove('show');
+  claimedOverlay.setAttribute('aria-hidden', 'true');
 });
 
 function spawnHeart() {

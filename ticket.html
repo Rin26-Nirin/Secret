@@ -44,7 +44,7 @@
 
           <div class="hero-title-wrap">
             <h1 class="hero-title">BE MINE</h1>
-            <p class="hero-sub">Nirin & Elena • Limited Edition Pass</p>
+            <p class="hero-sub">Nirin &amp; Elena • Limited Edition Pass</p>
           </div>
 
           <!-- ลายดาวแฉกวินเทจ -->
@@ -56,39 +56,63 @@
         </div>
       </div>
 
-      <!-- รอยปรุ + แถบลากนิ้วฉีก (Interactive Perforation) -->
+      <!-- รอยปรุวินเทจพร้อมตัวอักษรบนเส้นปะ + ป้ายลากฉีก -->
       <div class="tear-zone" id="tearZone">
         <div class="notch notch-left"></div>
         <div class="perforation-line">
           <div class="tear-progress" id="tearProgress"></div>
         </div>
+        <span class="perf-caption">✂ tear along the dotted line ✂</span>
         <div class="notch notch-right"></div>
 
         <div class="swipe-handle" id="swipeHandle">
-          <span class="scissors">✂</span>
-          <span class="swipe-text" id="swipeText">SWIPE RIGHT TO TEAR →</span>
+          <span class="vintage-tag-label">SLIDE TO TEAR →</span>
         </div>
       </div>
 
-      <!-- ส่วนหางตั๋ว (Ticket Stub ที่จะหลุดออกมาเก็บไว้) -->
+      <!-- ส่วนหางตั๋วด้านล่าง (ตอนยังไม่ฉีก) -->
       <div class="ticket-stub-bottom" id="ticketStub">
         <div class="stub-border">
-          <span class="stub-badge" id="stubBadge">UNCLAIMED STUB</span>
+          <span class="stub-badge">UNCLAIMED STUB</span>
           <h2 class="stub-title">Official Girlfriend Pass</h2>
           <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
 
-          <div class="stamp-box" id="stampBox">
+          <div class="stamp-box">
             <span class="stamp-label">OFFICIAL ANNIVERSARY</span>
-            <strong class="stamp-date" id="stampDate">WAITING FOR YOUR TEAR...</strong>
-            <small class="stamp-tz" id="stampTz">Thailand Time (UTC+7)</small>
+            <strong class="stamp-date">WAITING FOR YOUR TEAR...</strong>
+            <small class="stamp-tz">Thailand Time (UTC+7)</small>
           </div>
 
-          <p class="stub-footer" id="stubFooter">Tear above to lock in our date ♥</p>
+          <p class="stub-footer">Tear above to lock in our date ♥</p>
         </div>
       </div>
 
     </div>
   </main>
+
+  <!-- โมดอลหางตั๋วที่เด้งขึ้นมาข้างหน้าหลังฉีกขาด (รินแก้ข้อความส่วนตัวใน .popup-custom-note ทีหลังได้เลย) -->
+  <div class="claimed-overlay" id="claimedOverlay" aria-hidden="true">
+    <div class="claimed-card" id="claimedCard">
+      <div class="claimed-top-ribbon">RESERVED FOR ELENA ♥</div>
+      <span class="claimed-badge">OFFICIALLY ACCEPTED</span>
+      <h2 class="claimed-title">Official Girlfriend Pass</h2>
+      <p class="claimed-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
+
+      <div class="claimed-time-box">
+        <span class="claimed-time-label">OFFICIAL ANNIVERSARY TIMESTAMP</span>
+        <strong class="claimed-time-value" id="claimedTimestamp">-- --- ---- • --:-- TH</strong>
+        <small class="claimed-tz-note">Recorded in Thailand Time (UTC+7)</small>
+      </div>
+
+      <!-- ช่องข้อความของริน เดี๋ยวรินมาพิมพ์เติมทีหลัง -->
+      <div class="popup-custom-note" id="popupCustomNote">
+        <p>[YOUR MESSAGE FOR ELENA HERE — Edit this text later whenever you're ready.]</p>
+      </div>
+
+      <p class="claimed-save-hint">Screenshot this ticket &amp; send it to Nirin 💌</p>
+      <button type="button" class="btn-close-popup" id="closePopupBtn">View on Ticket</button>
+    </div>
+  </div>
 
   <script src="ticket.js"></script>
 </body>

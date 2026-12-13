@@ -24,15 +24,15 @@
 
       <div class="polaroid-duo">
         <div class="polaroid tilt-left">
-          <!-- เปลี่ยน src เป็นลิงก์รูปของรินได้เลย -->
-          <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=400&q=80" alt="Memory 1" />
-          <span>Thailand 🇹🇭</span>
+          <!-- เปลี่ยน src เป็นรูปของรินได้เลย -->
+          <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=400&q=80" alt="Nirin" />
+          <span>Nirin</span>
         </div>
         <div class="plus-sign">+</div>
         <div class="polaroid tilt-right">
-          <!-- เปลี่ยน src เป็นลิงก์รูปของเอเลน่าหรือรูปแทนได้เลย -->
-          <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80" alt="Memory 2" />
-          <span>Spain 🇪🇸</span>
+          <!-- เปลี่ยน src เป็นรูปของเอเลน่าได้เลย -->
+          <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80" alt="Elena" />
+          <span>Elena</span>
         </div>
       </div>
 
@@ -40,36 +40,65 @@
         Even miles apart, talking to you every day became my favorite part of the routine.
       </p>
 
-      <!-- ขอบหยักลูกไม้รอยต่อระหว่างสีครีมกับสีแดง -->
+      <!-- ขอบหยักลูกไม้รอยต่อระหว่างสีครีมกับสีไวน์แดง -->
       <div class="scallop-divider"></div>
     </section>
 
-    <!-- SECTION 2: โซนสีแดงเข้ม (Red String & Memories) -->
+    <!-- SECTION 2: โซนสีไวน์แดงเข้ม (Ribbon String & Memories) -->
     <section class="red-story">
-      <!-- เส้นด้ายสีขาวโค้งๆ ด้านหลัง -->
-      <svg class="red-string-bg" viewBox="0 0 400 950" preserveAspectRatio="none">
-        <path d="M 60,0 C 320,120 40,260 280,380 C 390,440 40,560 220,700 C 340,790 80,880 200,950"
-              fill="none" stroke="rgba(255,248,240,0.45)" stroke-width="1.8" stroke-dasharray="4 3" />
+      <!-- เส้นริบบิ้นพลิ้วๆ + โบว์เล็กๆ หลบตัวหนังสือ -->
+      <svg class="ribbon-bg" viewBox="0 0 400 1000" preserveAspectRatio="none">
+        <!-- เส้นริบบิ้นหลัก -->
+        <path d="M 355,0 C 385,120 340,210 365,320 C 385,410 335,510 365,630 C 390,740 340,860 365,1000"
+              fill="none" stroke="rgba(232, 216, 196, 0.32)" stroke-width="2.2" />
+        <path d="M 350,0 C 380,120 335,210 360,320 C 380,410 330,510 360,630 C 385,740 335,860 360,1000"
+              fill="none" stroke="rgba(199, 183, 163, 0.22)" stroke-width="1" />
+
+        <!-- โบว์เล็กๆ จุดที่ 1 -->
+        <g transform="translate(362, 165) rotate(12)" fill="none" stroke="rgba(232, 216, 196, 0.6)" stroke-width="1.6">
+          <path d="M0,0 C-14,-10 -18,6 0,2 C18,6 14,-10 0,0 Z" />
+          <path d="M0,2 L-7,15 M0,2 L7,15" stroke-linecap="round" />
+        </g>
+
+        <!-- โบว์เล็กๆ จุดที่ 2 -->
+        <g transform="translate(358, 535) rotate(-10)" fill="none" stroke="rgba(232, 216, 196, 0.6)" stroke-width="1.6">
+          <path d="M0,0 C-14,-10 -18,6 0,2 C18,6 14,-10 0,0 Z" />
+          <path d="M0,2 L-7,15 M0,2 L7,15" stroke-linecap="round" />
+        </g>
+
+        <!-- โบว์เล็กๆ จุดที่ 3 -->
+        <g transform="translate(362, 845) rotate(8)" fill="none" stroke="rgba(232, 216, 196, 0.6)" stroke-width="1.6">
+          <path d="M0,0 C-14,-10 -18,6 0,2 C18,6 14,-10 0,0 Z" />
+          <path d="M0,2 L-7,15 M0,2 L7,15" stroke-linecap="round" />
+        </g>
       </svg>
 
-      <!-- บล็อกที่ 1: จุดเริ่มต้น -->
+      <!-- บล็อกที่ 1: จุดเริ่มต้น + ซองจดหมายกดสลับข้อความได้ -->
       <div class="story-block fade-up">
         <h2 class="script-heading">How it all started...</h2>
         <p class="story-text">
           From random chats about food, late nights, and little Spanish phrases—somehow we never ran out of things to say.
         </p>
 
-        <div class="sticker-card">
-          <div class="sticker-top">Love is...</div>
-          <div class="sticker-illustration">
-            <!-- ซองจดหมายวินเทจ -->
+        <div class="sticker-card" id="envelopeCard" title="Tap envelope to read notes">
+          <div class="sticker-top">
+            <span>Love is...</span>
+            <span class="note-counter" id="noteCounter">Tap envelope 💌</span>
+          </div>
+
+          <!-- กระดาษโน้ตที่เด้ง/สลับข้อความเวลาแตะซอง -->
+          <div class="letter-paper" id="letterPaper">
+            <p id="letterContent">“Sharing our daily stories across time zones.”</p>
+          </div>
+
+          <div class="sticker-illustration" id="envelopeTrigger">
             <svg viewBox="0 0 120 80" width="110" height="74">
-              <rect x="6" y="8" width="108" height="64" rx="4" fill="#f5ede0" stroke="#d8cbb8" stroke-width="1.5" />
-              <path d="M6,8 L60,46 L114,8" fill="#eae0cf" stroke="#d8cbb8" stroke-width="1.5" />
-              <path d="M60,36 C55,28 45,32 45,40 C45,48 60,56 60,56 C60,56 75,48 75,40 C75,32 65,28 60,36 Z" fill="#b8292f" />
+              <rect x="6" y="8" width="108" height="64" rx="4" fill="#efe4d4" stroke="#c7b7a3" stroke-width="1.5" />
+              <path id="envelopeFlap" d="M6,8 L60,46 L114,8" fill="#e2d3be" stroke="#c7b7a3" stroke-width="1.5" />
+              <path d="M60,36 C55,28 45,32 45,40 C45,48 60,56 60,56 C60,56 75,48 75,40 C75,32 65,28 60,36 Z" fill="#6d2932" />
             </svg>
           </div>
-          <div class="sticker-caption">sharing our daily stories across time zones</div>
+          <div class="sticker-caption" id="tapHint">tap the envelope for another note</div>
         </div>
       </div>
 
@@ -94,79 +123,80 @@
         </div>
       </div>
 
-      <!-- บล็อกที่ 3: ปฏิทินและตัวนับถอยหลัง -->
+      <!-- บล็อกที่ 3: ปฏิทินวันที่คุยกันวันแรก (31 ตุลาคม 2026) + นับจำนวนวันที่คุยกัน -->
       <div class="calendar-card fade-up">
-        <div class="cal-header">February 2027</div>
+        <div class="cal-header">October 2026</div>
+        <div class="cal-sub">The day our story began</div>
         <div class="cal-grid">
           <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
-          <span class="circled-date">14</span>
-          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
-          <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+          <span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span>
+          <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span>
+          <span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span>
+          <span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span>
+          <span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+          <span class="circled-date">31</span>
         </div>
 
         <div class="countdown-wrapper">
-          <p class="countdown-label">Counting down to Galentine's Day</p>
-          <div class="countdown-pill" id="countdownBox">
-            <div><strong id="cdDays">00</strong><small>days</small></div>
-            <span>:</span>
-            <div><strong id="cdHours">00</strong><small>hours</small></div>
-            <span>:</span>
-            <div><strong id="cdMins">00</strong><small>mins</small></div>
-            <span>:</span>
-            <div><strong id="cdSecs">00</strong><small>secs</small></div>
+          <p class="countdown-label">Talking & laughing together for</p>
+          <div class="countdown-pill" id="daysTogetherBox">
+            <div><strong id="togetherDays">0</strong><small>days</small></div>
+            <span>•</span>
+            <div><strong id="togetherHours">00</strong><small>hours</small></div>
+            <span>•</span>
+            <div><strong id="togetherMins">00</strong><small>mins</small></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: หนังสือพิมพ์วินเทจ The Galentine Mail -->
+    <!-- SECTION 3: โครงหนังสือพิมพ์วินเทจ (รินแก้ข้อความในส่วนนี้ได้เลย) -->
     <section class="newspaper-section fade-up">
       <article class="newspaper-sheet">
         <header class="news-top-meta">
-          <span>St. Valentine's Day:<br>February 14th<br>Special Edition</span>
-          <h2 class="news-masthead">The Galentine Mail</h2>
-          <span class="right-meta">Delivered by<br>Rin's Post Office<br>Special Dispatch</span>
+          <span>Special Dispatch:<br>Since Oct 31st<br>Limited Edition</span>
+          <h2 class="news-masthead">The Love Post</h2>
+          <span class="right-meta">Delivered by<br>Nirin's Post Office<br>For Elena</span>
         </header>
 
         <div class="news-banner">
-          SPECIAL EDITION • SPECIAL EDITION • SPECIAL EDITION • SPECIAL EDITION
+          BREAKING NEWS • OFFICIAL CONFESSION • BREAKING NEWS • OFFICIAL CONFESSION
         </div>
 
         <div class="news-headline">
           <span class="headline-top">WILL YOU BE MY</span>
-          <span class="headline-script">Galentine?</span>
+          <span class="headline-script">Girlfriend?</span>
         </div>
 
         <div class="hearts-divider">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>
 
         <div class="news-subhead">
-          WE'RE INVITING YOU TO AN ONLINE GALENTINE'S DATE. WILL YOU COME?
+          [HEADLINE SUBTEXT — PLACEHOLDER FOR YOUR OWN MESSAGE HERE]
         </div>
 
         <div class="news-middle-grid">
           <div class="ticket-stub">
-            <div class="ticket-time">ANYTIME<br>YOUR CALL</div>
+            <div class="ticket-time">SINCE<br>31.10.2026</div>
             <div class="ticket-info">
-              <strong>Galentine's Date</strong>
-              <small>GIRLIES ONLY • ONLINE</small>
+              <strong>Official Invite</strong>
+              <small>NIRIN & ELENA</small>
             </div>
           </div>
 
           <div class="news-photo">
-            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80" alt="Cheers" />
+            <!-- เปลี่ยน src เป็นรูปคู่หรือรูปที่ชอบได้เลย -->
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=80" alt="Photo placeholder" />
           </div>
         </div>
 
-        <h3 class="news-section-title">WHY WE'RE HOSTING THIS?</h3>
+        <h3 class="news-section-title">WHY I'M WRITING THIS?</h3>
 
         <div class="news-columns">
           <p>
-            We're hosting this Galentine's celebration to honor friendship, late-night laughs, and having someone as wonderful as you in my corner.
+            [Column 1 Placeholder: Write whatever you want to tell Elena here—how you feel, what you love about talking to her, or your favorite moments together.]
           </p>
           <p>
-            Even though we haven't met face-to-face yet, celebrating you and the bond we share across the distance makes this day unforgettable!
+            [Column 2 Placeholder: Add the second half of your note here—your wish for the future, your distance story, or a sweet message before she clicks Yes.]
           </p>
         </div>
 
@@ -174,7 +204,7 @@
         <div class="rsvp-box" id="rsvpBox">
           <p class="rsvp-prompt">Official Reply Slip — Tick your answer:</p>
           <div class="rsvp-buttons">
-            <button class="btn-news btn-yes" id="yesBtn">YES, OF COURSE! ♥</button>
+            <button class="btn-news btn-yes" id="yesBtn">YES, I WILL! ♥</button>
             <button class="btn-news btn-no" id="noBtn">No</button>
           </div>
           <p class="rsvp-status" id="rsvpStatus"></p>

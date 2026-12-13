@@ -188,16 +188,14 @@ body {
   color: #5c473f;
 }
 
-/* --- รอยปรุวินเทจ + ข้อความบนเส้นปะ --- */
+/* --- รอยปรุ + กรรไกรแนวนอนชี้ไปทางขวา --- */
 .tear-zone {
   background: var(--paper-light);
-  min-height: 68px;
+  height: 54px;
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 10px 22px 12px;
+  padding: 0 20px;
   touch-action: pan-y;
 }
 
@@ -222,7 +220,7 @@ body {
   right: 16px;
   height: 2px;
   border-top: 2.5px dashed var(--wine-mid);
-  opacity: 0.55;
+  opacity: 0.65;
   transform: translateY(-50%);
   z-index: 1;
 }
@@ -235,42 +233,28 @@ body {
   transition: width 0.05s linear;
 }
 
-.perf-caption {
-  position: relative;
-  z-index: 2;
-  font-family: 'Caveat', cursive;
-  font-size: 15px;
-  color: var(--wine-mid);
-  background: var(--paper-light);
-  padding: 0 8px;
-  margin-bottom: 6px;
-  letter-spacing: 0.4px;
-}
-
-/* ป้ายลากฉีกแบบวินเทจ (กรอบตั๋วเก่า เส้นคู่ ไม่เป็นปุ่มแคปซูลสมัยใหม่) */
 .swipe-handle {
   position: relative;
   z-index: 2;
-  background: var(--cream-soft);
+  background: var(--paper-light);
   color: var(--wine-dark);
-  padding: 5px 14px;
+  padding: 3px 8px;
   border-radius: 3px;
-  border: 1.5px solid var(--wine-dark);
-  outline: 1px dashed var(--wine-mid);
-  outline-offset: -4px;
-  display: flex;
+  border: 1px solid rgba(86, 28, 36, 0.35);
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
+  justify-content: center;
   cursor: grab;
-  box-shadow: 0 3px 8px rgba(43, 24, 27, 0.22);
+  box-shadow: 0 2px 6px rgba(43, 24, 27, 0.16);
   transition: transform 0.15s ease, opacity 0.3s ease;
 }
 
 .swipe-handle:active {
   cursor: grabbing;
+}
+
+.scissors-svg {
+  display: block;
 }
 
 /* --- ส่วนหางตั๋วด้านล่าง --- */
@@ -484,18 +468,4 @@ body {
   letter-spacing: 1px;
   border-radius: 4px;
   cursor: pointer;
-}
-
-/* หัวใจลอยตอนฉีกสำเร็จ */
-.floating-heart {
-  position: fixed;
-  font-size: 24px;
-  pointer-events: none;
-  animation: floatUp 2.8s ease-out forwards;
-  z-index: 999;
-}
-
-@keyframes floatUp {
-  0% { transform: translateY(0) scale(0.8); opacity: 1; }
-  100% { transform: translateY(-340px) scale(1.45); opacity: 0; }
 }

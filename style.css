@@ -1,10 +1,10 @@
 :root {
-  --cream: #f8f3eb;
-  --cream-dark: #ede3d3;
-  --red-deep: #b3242a;
-  --red-dark: #8c191e;
-  --ink: #2b211e;
-  --pink-soft: #e89ca8;
+  --wine-dark: #561C24;
+  --wine-mid: #6D2932;
+  --beige-warm: #C7B7A3;
+  --cream-soft: #E8D8C4;
+  --paper-light: #F5ECE0;
+  --ink: #2B181B;
 }
 
 * {
@@ -15,7 +15,7 @@
 }
 
 body {
-  background-color: #2c1416;
+  background-color: #2c0d12;
   color: var(--ink);
   font-family: 'Cormorant Garamond', Georgia, serif;
   display: flex;
@@ -26,14 +26,14 @@ body {
 .page-wrapper {
   width: 100%;
   max-width: 440px;
-  background: var(--red-deep);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  background: var(--wine-dark);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }
 
 /* --- SECTION 1: CREAM HEADER --- */
 .cream-header {
-  background: var(--cream);
+  background: var(--cream-soft);
   padding: 36px 22px 48px;
   text-align: center;
   position: relative;
@@ -42,7 +42,7 @@ body {
 .tiny-tag {
   font-family: 'Caveat', cursive;
   font-size: 18px;
-  color: #7d6b63;
+  color: #6d584c;
   margin-bottom: 6px;
 }
 
@@ -59,18 +59,18 @@ body {
   font-family: 'Great Vibes', cursive;
   font-size: 44px;
   font-weight: 400;
-  color: var(--ink);
+  color: var(--wine-dark);
 }
 
 .badge-heart {
-  background: var(--red-deep);
-  color: var(--cream);
+  background: var(--wine-mid);
+  color: var(--cream-soft);
   font-family: 'Caveat', cursive;
   font-size: 20px;
   padding: 4px 14px;
   border-radius: 20px;
   transform: rotate(-4deg);
-  box-shadow: 0 3px 8px rgba(179, 36, 42, 0.3);
+  box-shadow: 0 3px 8px rgba(86, 28, 36, 0.28);
 }
 
 .polaroid-duo {
@@ -82,10 +82,11 @@ body {
 }
 
 .polaroid {
-  background: #fff;
-  padding: 8px 8px 22px;
+  background: var(--paper-light);
+  padding: 8px 8px 20px;
   width: 135px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 18px rgba(43, 24, 27, 0.16);
+  border: 1px solid rgba(199, 183, 163, 0.5);
   border-radius: 2px;
   transition: transform 0.3s ease;
 }
@@ -100,9 +101,10 @@ body {
 .polaroid span {
   display: block;
   font-family: 'Caveat', cursive;
-  font-size: 18px;
+  font-size: 20px;
+  font-weight: 700;
   margin-top: 6px;
-  color: var(--ink);
+  color: var(--wine-dark);
 }
 
 .tilt-left { transform: rotate(-5deg); }
@@ -111,13 +113,13 @@ body {
 .plus-sign {
   font-family: 'Great Vibes', cursive;
   font-size: 34px;
-  color: var(--red-deep);
+  color: var(--wine-mid);
 }
 
 .subtitle-note {
   font-size: 17px;
   line-height: 1.45;
-  color: #5c4c45;
+  color: #4f3b35;
   max-width: 310px;
   margin: 0 auto;
 }
@@ -129,19 +131,20 @@ body {
   left: 0;
   width: 100%;
   height: 24px;
-  background-image: radial-gradient(circle at 12px 0, var(--cream) 12px, transparent 13px);
+  background-image: radial-gradient(circle at 12px 0, var(--cream-soft) 12px, transparent 13px);
   background-size: 24px 24px;
   z-index: 3;
 }
 
-/* --- SECTION 2: RED STORY --- */
+/* --- SECTION 2: WINE STORY --- */
 .red-story {
   position: relative;
   padding: 52px 24px 40px;
-  color: var(--cream);
+  color: var(--cream-soft);
+  background: linear-gradient(180deg, var(--wine-dark) 0%, var(--wine-mid) 55%, var(--wine-dark) 100%);
 }
 
-.red-string-bg {
+.ribbon-bg {
   position: absolute;
   top: 0;
   left: 0;
@@ -161,49 +164,93 @@ body {
   font-family: 'Great Vibes', cursive;
   font-size: 38px;
   font-weight: 400;
+  color: var(--cream-soft);
   margin-bottom: 8px;
 }
 
 .story-text {
   font-size: 17px;
   line-height: 1.5;
-  color: rgba(248, 243, 235, 0.9);
+  color: rgba(232, 216, 196, 0.92);
   margin-bottom: 22px;
+  padding-right: 16px;
 }
 
-/* การ์ดสติกเกอร์ขอบขาว */
+/* การ์ดสติกเกอร์ซองจดหมายกดสลับข้อความได้ */
 .sticker-card {
-  background: var(--cream);
+  background: var(--cream-soft);
   color: var(--ink);
-  width: 220px;
+  width: 245px;
   margin: 0 auto;
-  padding: 12px;
+  padding: 14px;
   border-radius: 4px;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
-  transform: rotate(2deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transform: rotate(1.5deg);
   text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.sticker-card:active {
+  transform: rotate(0deg) scale(0.98);
 }
 
 .sticker-top {
   font-family: 'Caveat', cursive;
   font-size: 20px;
   font-weight: 700;
-  color: var(--red-deep);
-  text-align: left;
-  margin-bottom: 6px;
+  color: var(--wine-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.note-counter {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wine-mid);
+  background: rgba(199, 183, 163, 0.35);
+  padding: 1px 8px;
+  border-radius: 10px;
+}
+
+.letter-paper {
+  background: var(--paper-light);
+  border: 1px dashed var(--beige-warm);
+  border-radius: 3px;
+  padding: 12px 10px;
+  margin-bottom: 10px;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.letter-paper.switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.letter-paper p {
+  font-family: 'Caveat', cursive;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--wine-dark);
 }
 
 .sticker-illustration {
-  background: #efe7da;
-  padding: 14px 0;
+  background: rgba(199, 183, 163, 0.3);
+  padding: 10px 0;
   border-radius: 2px;
 }
 
 .sticker-caption {
   font-family: 'Caveat', cursive;
-  font-size: 17px;
+  font-size: 16px;
   margin-top: 8px;
-  color: #4d3e38;
+  color: #5c473f;
 }
 
 /* I REMEMBER & CD PLAYER */
@@ -213,12 +260,14 @@ body {
   font-weight: 500;
   margin-bottom: 20px;
   text-align: center;
+  color: var(--cream-soft);
 }
 
 .memory-row {
   display: flex;
   align-items: center;
   gap: 18px;
+  padding-right: 12px;
 }
 
 .cd-player-box {
@@ -233,9 +282,9 @@ body {
   width: 105px;
   height: 105px;
   border-radius: 50%;
-  background: conic-gradient(from 45deg, #e6e2dc, #ffffff, #d0c8be, #f7f3ed, #cfc6bb, #e6e2dc);
-  border: 3px solid #fff;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  background: conic-gradient(from 45deg, #d8cab8, #f5ece0, #c7b7a3, #efe4d4, #b8a590, #d8cab8);
+  border: 3px solid var(--cream-soft);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -254,8 +303,8 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--red-deep);
-  color: var(--cream);
+  background: var(--wine-dark);
+  color: var(--cream-soft);
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -271,15 +320,15 @@ body {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--red-deep);
-  border: 2px solid #fff;
+  background: var(--wine-mid);
+  border: 2px solid var(--cream-soft);
 }
 
 .cd-hint {
   font-family: 'Caveat', cursive;
   font-size: 16px;
   margin-top: 8px;
-  color: var(--cream);
+  color: var(--beige-warm);
 }
 
 .memory-quotes {
@@ -289,28 +338,36 @@ body {
   font-size: 15px;
   font-style: italic;
   line-height: 1.4;
+  color: var(--cream-soft);
 }
 
-/* ปฏิทิน & นับถอยหลัง */
+/* ปฏิทิน & ตัวนับวันที่คุยกันมาแล้ว */
 .calendar-card {
   position: relative;
   z-index: 1;
-  background: var(--cream);
+  background: var(--cream-soft);
   color: var(--ink);
   border-radius: 8px;
   padding: 20px 18px;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
   text-align: center;
 }
 
 .cal-header {
-  background: var(--red-deep);
-  color: var(--cream);
+  background: var(--wine-dark);
+  color: var(--cream-soft);
   font-family: 'Great Vibes', cursive;
   font-size: 28px;
   padding: 4px 0;
   border-radius: 4px;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
+}
+
+.cal-sub {
+  font-family: 'Caveat', cursive;
+  font-size: 18px;
+  color: var(--wine-mid);
+  margin-bottom: 12px;
 }
 
 .cal-grid {
@@ -323,12 +380,12 @@ body {
 
 .cal-grid span:nth-child(-n+7) {
   font-weight: 700;
-  color: var(--red-deep);
+  color: var(--wine-dark);
 }
 
 .circled-date {
-  background: var(--red-deep);
-  color: #fff;
+  background: var(--wine-mid);
+  color: var(--cream-soft);
   font-weight: 700;
   border-radius: 50%;
   width: 24px;
@@ -337,12 +394,13 @@ body {
   align-items: center;
   justify-content: center;
   margin: 0 auto;
+  box-shadow: 0 2px 6px rgba(86, 28, 36, 0.35);
 }
 
 .countdown-label {
   font-family: 'Caveat', cursive;
   font-size: 20px;
-  color: var(--red-deep);
+  color: var(--wine-dark);
   margin-bottom: 8px;
 }
 
@@ -350,10 +408,11 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  border: 1.5px solid var(--red-deep);
+  gap: 12px;
+  border: 1.5px solid var(--wine-mid);
+  background: var(--paper-light);
   border-radius: 30px;
-  padding: 8px 16px;
+  padding: 8px 18px;
 }
 
 .countdown-pill div {
@@ -363,30 +422,30 @@ body {
 }
 
 .countdown-pill strong {
-  font-size: 20px;
-  color: var(--red-deep);
+  font-size: 21px;
+  color: var(--wine-dark);
 }
 
 .countdown-pill small {
   font-size: 11px;
-  color: #6b5850;
+  color: #6b5349;
 }
 
-/* --- SECTION 3: THE GALENTINE MAIL NEWSPAPER --- */
+/* --- SECTION 3: NEWSPAPER --- */
 .newspaper-section {
   padding: 10px 16px 46px;
-  background: linear-gradient(to bottom, var(--red-deep) 60%, #f3dce0 60%);
+  background: linear-gradient(to bottom, var(--wine-dark) 58%, var(--beige-warm) 58%);
 }
 
 .newspaper-sheet {
-  background: #f6f1e7;
-  background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 0);
+  background: var(--paper-light);
+  background-image: radial-gradient(rgba(86, 28, 36, 0.04) 1px, transparent 0);
   background-size: 12px 12px;
-  color: #231f20;
+  color: var(--ink);
   padding: 22px 18px 26px;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
   transform: rotate(-1.2deg);
-  border: 1px solid #dfd7c8;
+  border: 1px solid var(--beige-warm);
 }
 
 .news-top-meta {
@@ -395,7 +454,7 @@ body {
   align-items: center;
   font-size: 9px;
   line-height: 1.25;
-  border-bottom: 2px solid #231f20;
+  border-bottom: 2px solid var(--wine-dark);
   padding-bottom: 8px;
   margin-bottom: 4px;
 }
@@ -406,8 +465,9 @@ body {
 
 .news-masthead {
   font-family: 'UnifrakturMaguntia', serif;
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 400;
+  color: var(--wine-dark);
   text-align: center;
 }
 
@@ -415,8 +475,8 @@ body {
   font-size: 7.5px;
   letter-spacing: 0.8px;
   text-align: center;
-  border-top: 1px solid #231f20;
-  border-bottom: 1px solid #231f20;
+  border-top: 1px solid var(--wine-dark);
+  border-bottom: 1px solid var(--wine-dark);
   padding: 3px 0;
   margin-bottom: 14px;
 }
@@ -433,23 +493,24 @@ body {
   font-weight: 700;
   letter-spacing: 1.5px;
   line-height: 1;
+  color: var(--ink);
 }
 
 .headline-script {
   display: block;
   font-family: 'Great Vibes', cursive;
   font-size: 62px;
-  color: #e295a2;
+  color: var(--wine-mid);
   line-height: 0.85;
-  margin-top: -6px;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.08);
+  margin-top: -4px;
+  text-shadow: 1px 1px 0 rgba(199, 183, 163, 0.5);
 }
 
 .hearts-divider {
   text-align: center;
   font-size: 10px;
   letter-spacing: 3px;
-  color: #231f20;
+  color: var(--wine-mid);
   margin: 8px 0 4px;
 }
 
@@ -458,7 +519,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  border-bottom: 1px solid #b5aca0;
+  border-bottom: 1px solid var(--beige-warm);
   padding-bottom: 8px;
   margin-bottom: 14px;
 }
@@ -471,8 +532,8 @@ body {
 }
 
 .ticket-stub {
-  background: #f2cfd5;
-  border: 1px dashed #b88890;
+  background: var(--cream-soft);
+  border: 1px dashed var(--wine-mid);
   padding: 10px 8px;
   display: flex;
   flex-direction: column;
@@ -483,7 +544,8 @@ body {
 .ticket-time {
   font-size: 10px;
   font-weight: 700;
-  border-bottom: 1px dashed #b88890;
+  color: var(--wine-dark);
+  border-bottom: 1px dashed var(--wine-mid);
   padding-bottom: 6px;
 }
 
@@ -492,26 +554,29 @@ body {
   font-family: 'Great Vibes', cursive;
   font-size: 22px;
   font-weight: 400;
+  color: var(--wine-dark);
   margin-top: 4px;
 }
 
 .ticket-info small {
   font-size: 8px;
   letter-spacing: 1px;
+  color: #5c473f;
 }
 
 .news-photo img {
   width: 100%;
   height: 115px;
   object-fit: cover;
-  filter: contrast(1.05) sepia(0.15);
-  border: 1px solid #ccc;
+  filter: contrast(1.04) sepia(0.18);
+  border: 1px solid var(--beige-warm);
 }
 
 .news-section-title {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.5px;
+  color: var(--wine-dark);
   margin-bottom: 8px;
 }
 
@@ -522,7 +587,7 @@ body {
   font-size: 12.5px;
   line-height: 1.4;
   text-align: justify;
-  border-bottom: 1px solid #b5aca0;
+  border-bottom: 1px solid var(--beige-warm);
   padding-bottom: 14px;
   margin-bottom: 14px;
 }
@@ -535,6 +600,7 @@ body {
 .rsvp-prompt {
   font-family: 'Caveat', cursive;
   font-size: 20px;
+  color: var(--wine-dark);
   margin-bottom: 10px;
 }
 
@@ -550,30 +616,30 @@ body {
   font-weight: 700;
   font-size: 13px;
   padding: 8px 16px;
-  border: 1.5px solid #231f20;
+  border: 1.5px solid var(--wine-dark);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-yes {
-  background: var(--red-deep);
-  color: #fff;
-  border-color: var(--red-deep);
+  background: var(--wine-dark);
+  color: var(--cream-soft);
 }
 
 .btn-yes:hover {
+  background: var(--wine-mid);
   transform: scale(1.05);
 }
 
 .btn-no {
   background: transparent;
-  color: #231f20;
+  color: var(--wine-dark);
 }
 
 .rsvp-status {
   font-family: 'Caveat', cursive;
   font-size: 20px;
-  color: var(--red-deep);
+  color: var(--wine-mid);
   margin-top: 10px;
   min-height: 24px;
 }

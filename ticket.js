@@ -74,19 +74,15 @@ function completeTear() {
   claimedTimestamp.textContent = ts;
 
   // อัปเดตส่วนหางตั๋วด้านล่างด้วย
-  ticketStub.querySelector('.stub-badge').textContent = 'OFFICIALLY ACCEPTED ♥';
+  ticketStub.querySelector('.stub-badge').textContent = 'OFFICIALLY ACCEPTED';
   ticketStub.querySelector('.stamp-date').textContent = ts;
-  ticketStub.querySelector('.stub-footer').textContent = 'Accepted & claimed ♥';
+  ticketStub.querySelector('.stub-footer').textContent = 'Accepted & claimed';
 
   // เด้งการ์ดหางตั๋วขึ้นมาข้างหน้าหลังฉีกขาด
   setTimeout(() => {
     claimedOverlay.classList.add('show');
     claimedOverlay.setAttribute('aria-hidden', 'false');
   }, 240);
-
-  for (let i = 0; i < 24; i++) {
-    setTimeout(spawnHeart, i * 85);
-  }
 }
 
 function handleStart(clientX) {
@@ -136,14 +132,3 @@ closePopupBtn.addEventListener('click', () => {
   claimedOverlay.classList.remove('show');
   claimedOverlay.setAttribute('aria-hidden', 'true');
 });
-
-function spawnHeart() {
-  const heart = document.createElement('div');
-  heart.className = 'floating-heart';
-  const icons = ['♥', '🎟️', '💌', '✨'];
-  heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-  heart.style.left = Math.random() * 88 + 4 + 'vw';
-  heart.style.bottom = '10vh';
-  document.body.appendChild(heart);
-  setTimeout(() => heart.remove(), 2800);
-}

@@ -1,7 +1,8 @@
 const tearZone = document.getElementById('tearZone');
 const tearTrack = document.getElementById('tearTrack');
 const tearHintLabel = document.querySelector('.tear-hint-label');
-const perfBase = document.getElementById('perfBase');
+const perfLine = document.getElementById('perfLine');
+const tearRippedGap = document.getElementById('tearRippedGap');
 const tearCursor = document.getElementById('tearCursor');
 const ticketStub = document.getElementById('ticketStub');
 const claimedOverlay = document.getElementById('claimedOverlay');
@@ -59,18 +60,23 @@ function getThailandTimestamp() {
   return `${datePart} • ${timePart} TH`;
 }
 
-// รอยปรุที่ค่อยๆ หาย กับรอยแยกของหางตั๋วเกิดบนเส้นเดียวกันตรงๆ
 function applyTearProgress(p) {
   progress = Math.max(0, Math.min(1, p));
   const pct = progress * 100;
 
   // รอยปรุค่อยๆ หายไปจากซ้ายไปขวาตามจุดที่ฉีก
-  perfBase.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  perfLine.style.clipPath = `inset(0 0 0 ${pct}%)`;
+
+  // รอยฉีกกระดาษเปิดออกตรงแนวรอยปรุเดียวกัน โดยไม่ให้ขอบยื่นออกด้านข้าง
+  tearRippedGap.style.width = `${pct}%`;
+  tearRippedGap.style.height = `${Math.round(progress * 6)}px`;
+
+  // จุดปลายนิ้วเลื่อนตามแนวฉีก
   tearCursor.style.left = `${pct}%`;
 
-  // หางตั๋วค่อยๆ ห้อยลงจากฝั่งซ้ายที่ฉีกขาดแล้ว โดยที่ฝั่งขวายังเกาะติดอยู่กับรอยปรุที่เหลือ
-  const dropY = progress * 18;
-  const angle = -progress * 3.8;
+  // ครึ่งล่างค่อยๆ แยกห่างลงจากรอยฉีกโดยที่ขอบข้างยังดูกลมกลืนเป็นแผ่นเดียวกัน
+  const dropY = progress * 14;
+  const angle = -progress * 2.2;
   ticketStub.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
 
   if (progress > 0.05 && tearHintLabel) {

@@ -1,17 +1,22 @@
 const tearZone = document.getElementById('tearZone');
 const tearHintLabel = document.querySelector('.tear-hint-label');
-const perfTornMask = document.getElementById('perfTornMask');
+const perfBase = document.querySelector('.perf-base');
 const tearCursor = document.getElementById('tearCursor');
 const ticketStub = document.getElementById('ticketStub');
 const claimedOverlay = document.getElementById('claimedOverlay');
 const claimedTimestamp = document.getElementById('claimedTimestamp');
 const closePopupBtn = document.getElementById('closePopupBtn');
 
+// สร้างแถบช่องว่างรอยฉีกกระดาษให้เกิดตรงตำแหน่งเดียวกับรอยปรุ
+const tearTrack = document.querySelector('.tear-track');
+const tearGap = document.createElement('div');
+tearGap.className = 'tear-gap';
+tearTrack.appendChild(tearGap);
+
 let isDragging = false;
-let progress = 0; // 0 ถึง 1
+let progress = 0;
 let isCompleted = false;
 
-// เสียงกระดาษฉีกเบาๆ (Web Audio API)
 function playTearSound() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -40,7 +45,6 @@ function playTearSound() {
   } catch (e) {}
 }
 
-// ดึงเวลาประเทศไทย (Asia/Bangkok) ณ วินาทีที่ฉีกขาดสำเร็จ
 function getThailandTimestamp() {
   const now = new Date();
   const datePart = new Intl.DateTimeFormat('en-GB', {
@@ -60,16 +64,24 @@ function getThailandTimestamp() {
   return `${datePart} • ${timePart} TH`;
 }
 
-// อัปเดตความคืบหน้าการฉีกตามแนวนอน (ซ้าย -> ขวา) แบบเรียลไทม์
+// รวมรอยปรุที่ค่อยๆ หาย กับรอยฉีกกระดาษที่ค่อยๆ แยกออกให้อยู่ตำแหน่งเดียวกัน
 function applyTearProgress(p) {
   progress = Math.max(0, Math.min(1, p));
   const pct = progress * 100;
 
-  // รอยปรุค่อยๆ ขาดหายไปตามแนวที่ลาก และจุดฉีกเลื่อนตาม
-  perfTornMask.style.width = `${pct}%`;
+  // รอยปรุค่อยๆ จางและหายไปตามแนวที่ฉีกจากซ้ายไปขวา
+  if (perfBase) {
+    perfBase.style.clipPath = `inset(0 0 0 ${pct}%)`;
+  }
+
+  // ช่องว่างรอยฉีกกระดาษเปิดออกตรงแนวเดียวกันและค่อยๆ กว้างขึ้นตามแรงฉีก
+  tearGap.style.width = `${pct}%`;
+  tearGap.style.height = `${Math.round(progress * 10)}px`;
+
+  // จุดปลายนิ้วเลื่อนตามแนวฉีก
   tearCursor.style.left = `${pct}%`;
 
-  // หางตั๋วด้านล่างค่อยๆ แยกห่างและเอียงหลุดตามสัดส่วนที่ฉีก
+  // หางตั๋วด้านล่างค่อยๆ แยกหลุดตามสัดส่วนที่ฉีก
   const dropY = progress * 22;
   const angle = -progress * 3.5;
   ticketStub.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
@@ -104,7 +116,6 @@ function finishTear() {
   ticketStub.querySelector('.stamp-date').textContent = ts;
   ticketStub.querySelector('.stub-footer').textContent = 'Accepted & claimed';
 
-  // รอจังหวะที่หางตั๋วหลุดแยกออก แล้วค่อยเด้งขึ้นมาข้างหน้าจอ
   setTimeout(() => {
     claimedOverlay.classList.add('show');
     claimedOverlay.setAttribute('aria-hidden', 'false');
@@ -113,7 +124,7 @@ function finishTear() {
 
 function updateFromPointer(clientX) {
   if (isCompleted) return;
-  const rect = tearZone.getBoundingClientRect();
+  const rect = tearTrack.getBoundingClientRect();
   const ratio = (clientX - rect.left) / rect.width;
   applyTearProgress(ratio);
 }

@@ -72,26 +72,12 @@ body {
 /* ตั๋วแผ่นเดียวต่อเนื่องกัน */
 .single-ticket {
   width: 100%;
-  background: var(--paper-light);
+  background: transparent;
   border-radius: 12px;
   overflow: visible;
   position: relative;
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
   cursor: ew-resize;
   touch-action: pan-y;
-}
-
-.tent-stripes {
-  height: 22px;
-  border-radius: 12px 12px 0 0;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--wine-dark) 0px,
-    var(--wine-dark) 18px,
-    var(--paper-light) 18px,
-    var(--paper-light) 36px
-  );
-  opacity: 0.92;
 }
 
 .ticket-half-top {
@@ -99,6 +85,17 @@ body {
   text-align: center;
   background: var(--paper-light);
   border-radius: 12px 12px 0 0;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.ticket-half-bottom {
+  padding: 14px 24px 22px;
+  text-align: center;
+  background: var(--paper-light);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
+  transform-origin: top left;
+  transition: transform 0.08s linear, box-shadow 0.35s ease, border-radius 0.35s ease;
 }
 
 .barcode-wrap {

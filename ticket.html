@@ -14,7 +14,6 @@
   <main class="ticket-stage">
     <a href="index.html" class="back-link">← Back to letter</a>
 
-    <!-- กล่องกติกาเวลาไทยให้เอเลน่าอ่านก่อนฉีก -->
     <div class="rule-banner">
       <strong>READ BEFORE YOU TEAR (THAILAND TIME • UTC+7)</strong>
       <p>
@@ -24,64 +23,59 @@
       </p>
     </div>
 
-    <!-- ตัวตั๋วใบหลัก -->
-    <div class="ticket-container" id="ticketContainer">
+    <!-- ตัวตั๋วใบเดียวต่อเนื่องกัน -->
+    <div class="single-ticket" id="tearZone">
+      <div class="tent-stripes"></div>
 
-      <!-- ส่วนบนของตั๋ว + รอยปรุอยู่ที่ขอบล่างสุดพอดี -->
-      <div class="ticket-top" id="tearZone">
-        <div class="tent-stripes"></div>
-        <div class="ticket-inner-border">
-
-          <div class="barcode-wrap">
-            <div class="barcode-bars"></div>
-            <span class="barcode-num">31-10-2026-ELENA</span>
-          </div>
-
-          <div class="admit-row">
-            <span>♥ ADMIT ONE ♥</span>
-            <small>TO BE USED ONCE, TO OFFICIALLY BE MINE</small>
-          </div>
-
-          <div class="hero-title-wrap">
-            <h1 class="hero-title">BE MINE</h1>
-            <p class="hero-sub">Nirin &amp; Elena • Limited Edition Pass</p>
-          </div>
-
-          <div class="starburst">✦</div>
-
-          <p class="fine-print">
-            Valid across time zones from Thailand to Spain. Once torn, this pass cannot be undone—and officially makes you my girlfriend.
-          </p>
-
-          <span class="tear-hint-label">tear here • left to right</span>
+      <!-- ครึ่งบนของตั๋ว -->
+      <div class="ticket-half-top">
+        <div class="barcode-wrap">
+          <div class="barcode-bars"></div>
+          <span class="barcode-num">31-10-2026-ELENA</span>
         </div>
 
-        <!-- รอยเว้าครึ่งวงกลม + รอยปรุตรงรอยต่อกระดาษพอดี -->
+        <div class="admit-row">
+          <span>♥ ADMIT ONE ♥</span>
+          <small>TO BE USED ONCE, TO OFFICIALLY BE MINE</small>
+        </div>
+
+        <div class="hero-title-wrap">
+          <h1 class="hero-title">BE MINE</h1>
+          <p class="hero-sub">Nirin &amp; Elena • Limited Edition Pass</p>
+        </div>
+
+        <div class="starburst">✦</div>
+
+        <p class="fine-print">
+          Valid across time zones from Thailand to Spain. Once torn, this pass cannot be undone—and officially makes you my girlfriend.
+        </p>
+
+        <span class="tear-hint-label">tear here • left to right</span>
+      </div>
+
+      <!-- แนวรอยปรุและรอยฉีกกระดาษที่ผ่ากลางใบเดียวกัน -->
+      <div class="tear-seam" id="tearTrack">
         <div class="notch notch-left"></div>
         <div class="notch notch-right"></div>
-        <div class="tear-track" id="tearTrack">
-          <div class="perf-base" id="perfBase"></div>
-          <div class="tear-cursor" id="tearCursor"></div>
-        </div>
+        <div class="perf-line" id="perfLine"></div>
+        <div class="tear-ripped-gap" id="tearRippedGap"></div>
+        <div class="tear-cursor" id="tearCursor"></div>
       </div>
 
-      <!-- ส่วนหางตั๋วด้านล่าง (ติดชิดกับรอยปรุบน และแยกตัวออกจากเส้นนั้นโดยตรง) -->
-      <div class="ticket-stub-bottom" id="ticketStub">
-        <div class="stub-border">
-          <span class="stub-badge">UNCLAIMED STUB</span>
-          <h2 class="stub-title">Official Girlfriend Pass</h2>
-          <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
+      <!-- ครึ่งล่างของตั๋ว (ต่อเป็นผืนเดียวกับครึ่งบน แล้วค่อยแยกตัวออกจากรอยฉีก) -->
+      <div class="ticket-half-bottom" id="ticketStub">
+        <span class="stub-badge">UNCLAIMED STUB</span>
+        <h2 class="stub-title">Official Girlfriend Pass</h2>
+        <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
 
-          <div class="stamp-box">
-            <span class="stamp-label">OFFICIAL ANNIVERSARY</span>
-            <strong class="stamp-date">WAITING FOR YOUR TEAR...</strong>
-            <small class="stamp-tz">Thailand Time (UTC+7)</small>
-          </div>
-
-          <p class="stub-footer">Tear above to lock in our date</p>
+        <div class="stamp-box">
+          <span class="stamp-label">OFFICIAL ANNIVERSARY</span>
+          <strong class="stamp-date">WAITING FOR YOUR TEAR...</strong>
+          <small class="stamp-tz">Thailand Time (UTC+7)</small>
         </div>
-      </div>
 
+        <p class="stub-footer">Tear above to lock in our date</p>
+      </div>
     </div>
   </main>
 

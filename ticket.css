@@ -45,7 +45,6 @@ body {
   opacity: 0.85;
 }
 
-/* กล่องกติกาเวลาไทย */
 .rule-banner {
   background: rgba(232, 216, 196, 0.95);
   border: 1.5px solid var(--beige-warm);
@@ -70,19 +69,19 @@ body {
   color: var(--ink);
 }
 
-/* โครงตั๋ว */
 .ticket-container {
   width: 100%;
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.48));
 }
 
-/* --- ส่วนบนของตั๋ว --- */
+/* --- ส่วนบนของตั๋ว + รอยปรุตรงขอบล่างสุด --- */
 .ticket-top {
   background: var(--paper-light);
   border-radius: 12px 12px 0 0;
-  overflow: hidden;
   position: relative;
-  padding: 14px 14px 6px;
+  padding: 14px 14px 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
 
 .tent-stripes {
@@ -91,6 +90,7 @@ body {
   left: 0;
   width: 100%;
   height: 22px;
+  border-radius: 12px 12px 0 0;
   background: repeating-linear-gradient(
     90deg,
     var(--wine-dark) 0px,
@@ -105,7 +105,7 @@ body {
   margin-top: 16px;
   border: 2px solid var(--wine-dark);
   border-bottom: none;
-  padding: 16px 14px 14px;
+  padding: 16px 14px 16px;
   text-align: center;
   position: relative;
 }
@@ -185,17 +185,7 @@ body {
   font-style: italic;
   line-height: 1.4;
   color: #5c473f;
-}
-
-/* --- โซนรอยปรุ + รอยฉีกกระดาษที่เดียวกัน --- */
-.tear-zone {
-  background: var(--paper-light);
-  padding: 6px 18px 14px;
-  position: relative;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  border-left: 14px solid var(--paper-light);
-  border-right: 14px solid var(--paper-light);
+  margin-bottom: 18px;
 }
 
 .tear-hint-label {
@@ -204,72 +194,40 @@ body {
   font-family: 'Caveat', cursive;
   font-size: 15.5px;
   color: var(--wine-mid);
-  margin-bottom: 10px;
   letter-spacing: 0.4px;
   transition: opacity 0.25s ease;
 }
 
+/* รอยเว้าครึ่งวงกลมตรงรอยต่อพอดี */
 .notch {
   position: absolute;
   width: 24px;
   height: 24px;
   background: #3b1218;
   border-radius: 50%;
-  top: 66%;
-  transform: translateY(-50%);
-  z-index: 4;
+  bottom: -12px;
+  z-index: 6;
 }
 
-.notch-left { left: -26px; }
-.notch-right { right: -26px; }
+.notch-left { left: -12px; }
+.notch-right { right: -12px; }
 
+/* แถบรอยปรุวางอยู่ตรงรอยต่อกระดาษบน-ล่างพอดีเป๊ะ */
 .tear-track {
   position: relative;
-  height: 22px;
+  height: 18px;
+  margin: 0 2px -9px;
   display: flex;
   align-items: center;
+  z-index: 5;
 }
 
-/* รอยแยกกระดาษที่ค่อยๆ เปิดกว้างตรงแนวที่ฉีก */
-.tear-gap {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 0%;
-  height: 0px;
-  transform: translateY(-50%);
-  background: #3b1218;
-  box-shadow:
-    inset 0 2px 0 rgba(43, 24, 27, 0.35),
-    inset 0 -2px 0 rgba(43, 24, 27, 0.35);
-  border-top: 1.5px solid rgba(199, 183, 163, 0.85);
-  border-bottom: 1.5px solid rgba(199, 183, 163, 0.85);
-  z-index: 2;
-  pointer-events: none;
-}
-
-/* เส้นปรุเดิมที่ค่อยๆ หายไปตรงส่วนที่ฉีกขาดแล้ว */
 .perf-base {
-  position: relative;
   width: 100%;
-  border-top: 2px dashed var(--wine-mid);
-  opacity: 0.75;
-  z-index: 1;
+  border-top: 2.5px dashed var(--wine-mid);
+  opacity: 0.85;
 }
 
-.perf-torn-mask {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  height: 18px;
-  width: 0%;
-  transform: translateY(-50%);
-  background: transparent;
-  z-index: 3;
-  pointer-events: none;
-}
-
-/* จุดปลายนิ้วที่วิ่งตามแนวนิ้วลากบนรอยฉีก */
 .tear-cursor {
   position: absolute;
   left: 0%;
@@ -280,28 +238,27 @@ body {
   background: var(--wine-dark);
   border: 2px solid var(--cream-soft);
   transform: translate(-50%, -50%) scale(0.85);
-  opacity: 0.5;
-  z-index: 5;
+  opacity: 0.55;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.tear-zone.active .tear-cursor {
+.ticket-top.active .tear-cursor {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.15);
 }
 
-/* --- ส่วนหางตั๋วด้านล่าง --- */
+/* --- ส่วนหางตั๋วด้านล่าง (ชิดติดกับรอยปรุ และแยกตัวออกจากรอยปรุโดยตรง) --- */
 .ticket-stub-bottom {
   background: var(--cream-soft);
   border-radius: 0 0 12px 12px;
-  padding: 0 14px 14px;
-  transform-origin: top left;
+  padding: 12px 14px 14px;
+  transform-origin: top right;
   transition: transform 0.08s linear, border-radius 0.35s ease, box-shadow 0.35s ease;
 }
 
 .ticket-stub-bottom.released {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
-  transform: translateY(26px) rotate(-3.5deg);
+  transform: translateY(24px) rotate(-3deg);
   border-radius: 10px;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
 }
@@ -309,7 +266,7 @@ body {
 .stub-border {
   border: 2px solid var(--wine-dark);
   border-top: none;
-  padding: 14px 12px 16px;
+  padding: 12px 12px 16px;
   text-align: center;
   transition: border-top 0.3s ease;
 }

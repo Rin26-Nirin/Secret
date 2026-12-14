@@ -69,26 +69,19 @@ body {
   color: var(--ink);
 }
 
-.ticket-container {
+/* ตั๋วแผ่นเดียวต่อเนื่องกัน */
+.single-ticket {
   width: 100%;
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.48));
-}
-
-/* --- ส่วนบนของตั๋ว + รอยปรุตรงขอบล่างสุด --- */
-.ticket-top {
   background: var(--paper-light);
-  border-radius: 12px 12px 0 0;
+  border-radius: 12px;
+  overflow: visible;
   position: relative;
-  padding: 14px 14px 0;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.5);
   cursor: ew-resize;
   touch-action: pan-y;
 }
 
 .tent-stripes {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
   height: 22px;
   border-radius: 12px 12px 0 0;
   background: repeating-linear-gradient(
@@ -101,13 +94,11 @@ body {
   opacity: 0.92;
 }
 
-.ticket-inner-border {
-  margin-top: 16px;
-  border: 2px solid var(--wine-dark);
-  border-bottom: none;
-  padding: 16px 14px 16px;
+.ticket-half-top {
+  padding: 16px 24px 14px;
   text-align: center;
-  position: relative;
+  background: var(--paper-light);
+  border-radius: 12px 12px 0 0;
 }
 
 .barcode-wrap {
@@ -185,7 +176,7 @@ body {
   font-style: italic;
   line-height: 1.4;
   color: #5c473f;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .tear-hint-label {
@@ -198,87 +189,92 @@ body {
   transition: opacity 0.25s ease;
 }
 
-/* รอยเว้าครึ่งวงกลมตรงรอยต่อพอดี */
+/* แนวรอยปรุและรอยฉีกกระดาษผ่ากลางใบเดียวกัน */
+.tear-seam {
+  position: relative;
+  height: 18px;
+  margin: 0 14px;
+  display: flex;
+  align-items: center;
+  z-index: 5;
+}
+
 .notch {
   position: absolute;
   width: 24px;
   height: 24px;
   background: #3b1218;
   border-radius: 50%;
-  bottom: -12px;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 6;
 }
 
-.notch-left { left: -12px; }
-.notch-right { right: -12px; }
+.notch-left { left: -26px; }
+.notch-right { right: -26px; }
 
-/* แถบรอยปรุวางอยู่ตรงรอยต่อกระดาษบน-ล่างพอดีเป๊ะ */
-.tear-track {
-  position: relative;
-  height: 18px;
-  margin: 0 2px -9px;
-  display: flex;
-  align-items: center;
-  z-index: 5;
-}
-
-.perf-base {
+.perf-line {
   width: 100%;
   border-top: 2.5px dashed var(--wine-mid);
   opacity: 0.85;
+  position: relative;
+  z-index: 2;
+}
+
+/* รอยแยกกระดาษเล็กๆ แนวเดียวกับเส้นปรุตอนฉีก */
+.tear-ripped-gap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0%;
+  height: 0px;
+  transform: translateY(-50%);
+  background: #3b1218;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .tear-cursor {
   position: absolute;
   left: 0%;
   top: 50%;
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--wine-dark);
-  border: 2px solid var(--cream-soft);
+  border: 2px solid var(--paper-light);
   transform: translate(-50%, -50%) scale(0.85);
   opacity: 0.55;
+  z-index: 7;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.ticket-top.active .tear-cursor {
+.single-ticket.active .tear-cursor {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.15);
 }
 
-/* --- ส่วนหางตั๋วด้านล่าง (ชิดติดกับรอยปรุ และแยกตัวออกจากรอยปรุโดยตรง) --- */
-.ticket-stub-bottom {
-  background: var(--cream-soft);
-  border-radius: 0 0 12px 12px;
-  padding: 12px 14px 14px;
-  transform-origin: top right;
-  transition: transform 0.08s linear, border-radius 0.35s ease, box-shadow 0.35s ease;
-}
-
-.ticket-stub-bottom.released {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease, box-shadow 0.35s ease;
-  transform: translateY(24px) rotate(-3deg);
-  border-radius: 10px;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
-}
-
-.stub-border {
-  border: 2px solid var(--wine-dark);
-  border-top: none;
-  padding: 12px 12px 16px;
+/* ครึ่งล่างของตั๋ว (สีกระดาษเดียวกันและต่อกันสนิทก่อนฉีก) */
+.ticket-half-bottom {
+  padding: 14px 24px 22px;
   text-align: center;
-  transition: border-top 0.3s ease;
+  background: var(--paper-light);
+  border-radius: 0 0 12px 12px;
+  transform-origin: top left;
+  transition: transform 0.08s linear, box-shadow 0.35s ease, border-radius 0.35s ease;
 }
 
-.ticket-stub-bottom.released .stub-border {
-  border-top: 2px dashed var(--wine-dark);
+.ticket-half-bottom.released {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-radius 0.35s ease;
+  transform: translateY(22px) rotate(-2deg);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
 }
 
 .stub-badge {
   display: inline-block;
-  background: var(--beige-warm);
-  color: var(--ink);
+  background: rgba(199, 183, 163, 0.45);
+  color: var(--wine-dark);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -301,7 +297,7 @@ body {
 }
 
 .stamp-box {
-  background: var(--paper-light);
+  background: var(--cream-soft);
   border: 1.5px solid var(--wine-mid);
   border-radius: 4px;
   padding: 10px 8px;
@@ -336,7 +332,7 @@ body {
   color: var(--wine-dark);
 }
 
-/* --- การ์ดหางตั๋วเด้งขึ้นมาอยู่ด้านหน้าจอหลังฉีกขาดจนหมด --- */
+/* --- การ์ดหางตั๋วที่เด้งขึ้นมาอยู่ด้านหน้าจอหลังฉีกขาดจนหมด --- */
 .claimed-overlay {
   position: fixed;
   inset: 0;

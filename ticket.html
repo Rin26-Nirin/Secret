@@ -27,8 +27,8 @@
     <!-- ตัวตั๋วใบหลัก -->
     <div class="ticket-container" id="ticketContainer">
 
-      <!-- ส่วนบนของตั๋ว (Main Ticket Body) -->
-      <div class="ticket-top">
+      <!-- ส่วนบนของตั๋ว + รอยปรุอยู่ที่ขอบล่างสุดพอดี -->
+      <div class="ticket-top" id="tearZone">
         <div class="tent-stripes"></div>
         <div class="ticket-inner-border">
 
@@ -47,31 +47,27 @@
             <p class="hero-sub">Nirin &amp; Elena • Limited Edition Pass</p>
           </div>
 
-          <!-- ลายดาวแฉกวินเทจ -->
           <div class="starburst">✦</div>
 
           <p class="fine-print">
             Valid across time zones from Thailand to Spain. Once torn, this pass cannot be undone—and officially makes you my girlfriend.
           </p>
+
+          <span class="tear-hint-label">tear here • left to right</span>
         </div>
-      </div>
 
-      <!-- รอยปรุ + ข้อความเล็กๆ เหนือรอยปรุ (ลากนิ้วจากซ้ายไปขวาบนโซนนี้ได้เลย) -->
-      <div class="tear-zone" id="tearZone">
-        <span class="tear-hint-label">tear here • left to right</span>
-
+        <!-- รอยเว้าครึ่งวงกลม + รอยปรุตรงรอยต่อกระดาษพอดี -->
         <div class="notch notch-left"></div>
-        <div class="tear-track">
-          <div class="perf-base"></div>
-          <div class="perf-torn-mask" id="perfTornMask"></div>
+        <div class="notch notch-right"></div>
+        <div class="tear-track" id="tearTrack">
+          <div class="perf-base" id="perfBase"></div>
           <div class="tear-cursor" id="tearCursor"></div>
         </div>
-        <div class="notch notch-right"></div>
       </div>
 
-      <!-- ส่วนหางตั๋วด้านล่าง (ค่อยๆ แยกหลุดตามแรงลาก) -->
+      <!-- ส่วนหางตั๋วด้านล่าง (ติดชิดกับรอยปรุบน และแยกตัวออกจากเส้นนั้นโดยตรง) -->
       <div class="ticket-stub-bottom" id="ticketStub">
-        <div class="stub-border" id="stubBorder">
+        <div class="stub-border">
           <span class="stub-badge">UNCLAIMED STUB</span>
           <h2 class="stub-title">Official Girlfriend Pass</h2>
           <p class="stub-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>

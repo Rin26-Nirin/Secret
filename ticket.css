@@ -82,10 +82,9 @@ body {
   border-radius: 12px 12px 0 0;
   overflow: hidden;
   position: relative;
-  padding: 14px;
+  padding: 14px 14px 6px;
 }
 
-/* ลายเต็นท์ละครสัตว์ด้านบน */
 .tent-stripes {
   position: absolute;
   top: 0;
@@ -106,7 +105,7 @@ body {
   margin-top: 16px;
   border: 2px solid var(--wine-dark);
   border-bottom: none;
-  padding: 16px 14px 18px;
+  padding: 16px 14px 14px;
   text-align: center;
   position: relative;
 }
@@ -188,13 +187,15 @@ body {
   color: #5c473f;
 }
 
-/* --- รอยปรุ + ข้อความเล็กๆ เหนือรอยปรุ --- */
+/* --- โซนรอยปรุ + รอยฉีกกระดาษที่เดียวกัน --- */
 .tear-zone {
   background: var(--paper-light);
-  padding: 8px 18px 16px;
+  padding: 6px 18px 14px;
   position: relative;
   cursor: ew-resize;
   touch-action: pan-y;
+  border-left: 14px solid var(--paper-light);
+  border-right: 14px solid var(--paper-light);
 }
 
 .tear-hint-label {
@@ -216,50 +217,71 @@ body {
   border-radius: 50%;
   top: 66%;
   transform: translateY(-50%);
-  z-index: 3;
+  z-index: 4;
 }
 
-.notch-left { left: -12px; }
-.notch-right { right: -12px; }
+.notch-left { left: -26px; }
+.notch-right { right: -26px; }
 
 .tear-track {
   position: relative;
-  height: 16px;
+  height: 22px;
   display: flex;
   align-items: center;
 }
 
-/* เส้นปรุเดิมที่ค่อยๆ หายไปตามแนวที่ฉีก */
+/* รอยแยกกระดาษที่ค่อยๆ เปิดกว้างตรงแนวที่ฉีก */
+.tear-gap {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0%;
+  height: 0px;
+  transform: translateY(-50%);
+  background: #3b1218;
+  box-shadow:
+    inset 0 2px 0 rgba(43, 24, 27, 0.35),
+    inset 0 -2px 0 rgba(43, 24, 27, 0.35);
+  border-top: 1.5px solid rgba(199, 183, 163, 0.85);
+  border-bottom: 1.5px solid rgba(199, 183, 163, 0.85);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* เส้นปรุเดิมที่ค่อยๆ หายไปตรงส่วนที่ฉีกขาดแล้ว */
 .perf-base {
+  position: relative;
   width: 100%;
   border-top: 2px dashed var(--wine-mid);
   opacity: 0.75;
+  z-index: 1;
 }
 
-/* ส่วนทับสีกระดาษเพื่อซ่อนรอยปรุตรงที่ฉีกขาดแล้ว */
 .perf-torn-mask {
   position: absolute;
   left: 0;
   top: 50%;
-  height: 6px;
+  height: 18px;
   width: 0%;
   transform: translateY(-50%);
-  background: var(--paper-light);
-  z-index: 2;
+  background: transparent;
+  z-index: 3;
+  pointer-events: none;
 }
 
-/* จุดปลายนิ้ว/รอยแยกเล็กๆ ที่วิ่งตามตำแหน่งลาก */
+/* จุดปลายนิ้วที่วิ่งตามแนวนิ้วลากบนรอยฉีก */
 .tear-cursor {
   position: absolute;
   left: 0%;
   top: 50%;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--wine-dark);
-  transform: translate(-50%, -50%) scale(0.8);
-  opacity: 0.45;
-  z-index: 4;
+  border: 2px solid var(--cream-soft);
+  transform: translate(-50%, -50%) scale(0.85);
+  opacity: 0.5;
+  z-index: 5;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
@@ -268,7 +290,7 @@ body {
   transform: translate(-50%, -50%) scale(1.15);
 }
 
-/* --- ส่วนหางตั๋วด้านล่าง (ค่อยๆ แยกหลุดขณะลาก) --- */
+/* --- ส่วนหางตั๋วด้านล่าง --- */
 .ticket-stub-bottom {
   background: var(--cream-soft);
   border-radius: 0 0 12px 12px;
@@ -462,7 +484,6 @@ body {
   color: #6b5349;
 }
 
-/* กล่องข้อความเพิ่มเติมที่รินเอาไว้แก้ทีหลัง */
 .popup-custom-note {
   background: rgba(199, 183, 163, 0.25);
   border-left: 3px solid var(--wine-mid);

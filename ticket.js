@@ -1,17 +1,12 @@
 const tearZone = document.getElementById('tearZone');
+const tearTrack = document.getElementById('tearTrack');
 const tearHintLabel = document.querySelector('.tear-hint-label');
-const perfBase = document.querySelector('.perf-base');
+const perfBase = document.getElementById('perfBase');
 const tearCursor = document.getElementById('tearCursor');
 const ticketStub = document.getElementById('ticketStub');
 const claimedOverlay = document.getElementById('claimedOverlay');
 const claimedTimestamp = document.getElementById('claimedTimestamp');
 const closePopupBtn = document.getElementById('closePopupBtn');
-
-// สร้างแถบช่องว่างรอยฉีกกระดาษให้เกิดตรงตำแหน่งเดียวกับรอยปรุ
-const tearTrack = document.querySelector('.tear-track');
-const tearGap = document.createElement('div');
-tearGap.className = 'tear-gap';
-tearTrack.appendChild(tearGap);
 
 let isDragging = false;
 let progress = 0;
@@ -64,26 +59,18 @@ function getThailandTimestamp() {
   return `${datePart} • ${timePart} TH`;
 }
 
-// รวมรอยปรุที่ค่อยๆ หาย กับรอยฉีกกระดาษที่ค่อยๆ แยกออกให้อยู่ตำแหน่งเดียวกัน
+// รอยปรุที่ค่อยๆ หาย กับรอยแยกของหางตั๋วเกิดบนเส้นเดียวกันตรงๆ
 function applyTearProgress(p) {
   progress = Math.max(0, Math.min(1, p));
   const pct = progress * 100;
 
-  // รอยปรุค่อยๆ จางและหายไปตามแนวที่ฉีกจากซ้ายไปขวา
-  if (perfBase) {
-    perfBase.style.clipPath = `inset(0 0 0 ${pct}%)`;
-  }
-
-  // ช่องว่างรอยฉีกกระดาษเปิดออกตรงแนวเดียวกันและค่อยๆ กว้างขึ้นตามแรงฉีก
-  tearGap.style.width = `${pct}%`;
-  tearGap.style.height = `${Math.round(progress * 10)}px`;
-
-  // จุดปลายนิ้วเลื่อนตามแนวฉีก
+  // รอยปรุค่อยๆ หายไปจากซ้ายไปขวาตามจุดที่ฉีก
+  perfBase.style.clipPath = `inset(0 0 0 ${pct}%)`;
   tearCursor.style.left = `${pct}%`;
 
-  // หางตั๋วด้านล่างค่อยๆ แยกหลุดตามสัดส่วนที่ฉีก
-  const dropY = progress * 22;
-  const angle = -progress * 3.5;
+  // หางตั๋วค่อยๆ ห้อยลงจากฝั่งซ้ายที่ฉีกขาดแล้ว โดยที่ฝั่งขวายังเกาะติดอยู่กับรอยปรุที่เหลือ
+  const dropY = progress * 18;
+  const angle = -progress * 3.8;
   ticketStub.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
 
   if (progress > 0.05 && tearHintLabel) {

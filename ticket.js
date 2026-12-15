@@ -1,10 +1,11 @@
 const tearZone = document.getElementById('tearZone');
-const tearTrack = document.getElementById('tearTrack');
-const tearHintLabel = document.querySelector('.tear-hint-label');
+const seamOverlay = document.getElementById('seamOverlay');
+const tearHintLabel = document.getElementById('tearHintLabel');
 const perfLine = document.getElementById('perfLine');
-const tearRippedGap = document.getElementById('tearRippedGap');
 const tearCursor = document.getElementById('tearCursor');
-const ticketStub = document.getElementById('ticketStub');
+const pieceBottom = document.getElementById('pieceBottom');
+const stubStatusText = document.getElementById('stubStatusText');
+const stubStampDate = document.getElementById('stubStampDate');
 const claimedOverlay = document.getElementById('claimedOverlay');
 const claimedTimestamp = document.getElementById('claimedTimestamp');
 const closePopupBtn = document.getElementById('closePopupBtn');
@@ -64,20 +65,14 @@ function applyTearProgress(p) {
   progress = Math.max(0, Math.min(1, p));
   const pct = progress * 100;
 
-  // รอยปรุค่อยๆ หายไปจากซ้ายไปขวาตามจุดที่ฉีก
+  // เส้นปรุค่อยๆ หายไปจากซ้ายไปขวาตามจุดที่ลาก
   perfLine.style.clipPath = `inset(0 0 0 ${pct}%)`;
-
-  // รอยฉีกกระดาษเปิดออกตรงแนวรอยปรุเดียวกัน โดยไม่ให้ขอบยื่นออกด้านข้าง
-  tearRippedGap.style.width = `${pct}%`;
-  tearRippedGap.style.height = `${Math.round(progress * 6)}px`;
-
-  // จุดปลายนิ้วเลื่อนตามแนวฉีก
   tearCursor.style.left = `${pct}%`;
 
-  // ครึ่งล่างค่อยๆ แยกห่างลงจากรอยฉีกโดยที่ขอบข้างยังดูกลมกลืนเป็นแผ่นเดียวกัน
-  const dropY = progress * 14;
-  const angle = -progress * 2.2;
-  ticketStub.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
+  // ชิ้นล่างแยกตัวออกจากรอยต่อตรงๆ โดยไม่มีพื้นหลังซ้อนข้างหลัง
+  const dropY = progress * 20;
+  const angle = -progress * 3;
+  pieceBottom.style.transform = `translateY(${dropY}px) rotate(${angle}deg)`;
 
   if (progress > 0.05 && tearHintLabel) {
     tearHintLabel.style.opacity = String(Math.max(0.25, 1 - progress));
@@ -99,15 +94,14 @@ function finishTear() {
   if (tearHintLabel) tearHintLabel.style.opacity = '0';
   tearCursor.style.opacity = '0';
 
-  ticketStub.style.transform = '';
-  ticketStub.classList.add('released');
+  pieceBottom.style.transform = '';
+  pieceBottom.classList.add('released');
 
   const ts = getThailandTimestamp();
   claimedTimestamp.textContent = ts;
 
-  ticketStub.querySelector('.stub-badge').textContent = 'OFFICIALLY ACCEPTED';
-  ticketStub.querySelector('.stamp-date').textContent = ts;
-  ticketStub.querySelector('.stub-footer').textContent = 'Accepted & claimed';
+  stubStatusText.textContent = 'Accepted';
+  stubStampDate.textContent = ts;
 
   setTimeout(() => {
     claimedOverlay.classList.add('show');
@@ -117,7 +111,7 @@ function finishTear() {
 
 function updateFromPointer(clientX) {
   if (isCompleted) return;
-  const rect = tearTrack.getBoundingClientRect();
+  const rect = seamOverlay.getBoundingClientRect();
   const ratio = (clientX - rect.left) / rect.width;
   applyTearProgress(ratio);
 }

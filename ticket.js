@@ -84,9 +84,10 @@ function applyTearProgress(p) {
 }
 
 function finishTear() {
-  isCompleted = true;
-  isDragging = false;
-  tearZone.classList.remove('active');
+  ticketStub.style.transform = '';
+  ticketStub.classList.add('released');
+  ticketStub.style.opacity = '0';
+  ticketStub.style.pointerEvents = 'none';
 
   applyTearProgress(1);
   playTearSound();

@@ -21,7 +21,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px 14px 40px;
+  padding: 20px 14px 44px;
   font-family: 'Cormorant Garamond', Georgia, serif;
   color: var(--ink);
   overflow-x: hidden;
@@ -69,82 +69,132 @@ body {
   color: var(--ink);
 }
 
-/* ตั๋วแผ่นเดียวต่อเนื่องกัน */
-.single-ticket {
+/* โครงตั๋ว 2 ชิ้นที่ต่อกันสนิทเป็นแผ่นเดียว ไม่มีกระดาษซ้อนด้านหลัง */
+.ticket-assembly {
   width: 100%;
-  background: transparent;
-  border-radius: 12px;
-  overflow: visible;
   position: relative;
   cursor: ew-resize;
   touch-action: pan-y;
 }
 
-.ticket-half-top {
-  padding: 16px 24px 14px;
-  text-align: center;
+.ticket-piece {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.42));
+}
+
+.piece-top {
+  border-radius: 14px 14px 0 0;
+}
+
+.piece-bottom {
+  border-radius: 0 0 14px 14px;
+  transform-origin: top right;
+  transition: transform 0.06s linear, border-radius 0.35s ease;
+}
+
+.piece-bottom.released {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+  transform: translateY(26px) rotate(-3deg);
+  border-radius: 12px;
+}
+
+.ticket-artboard {
   background: var(--paper-light);
-  border-radius: 12px 12px 0 0;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  position: relative;
+  width: 100%;
 }
 
-.ticket-half-bottom {
-  padding: 14px 24px 22px;
-  text-align: center;
-  background: var(--paper-light);
-  border-radius: 0 0 12px 12px;
-  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.45);
-  transform-origin: top left;
-  transition: transform 0.08s linear, box-shadow 0.35s ease, border-radius 0.35s ease;
+/* รอยเว้าครึ่งวงกลมตรงรอยฉีก (ครึ่งบน + ครึ่งล่างประกบกันเป็นวงกลมพอดี) */
+.notch-half {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3a1117;
+  z-index: 4;
 }
 
-.barcode-wrap {
-  margin-bottom: 14px;
-}
+.notch-left-top { left: -12px; bottom: -12px; }
+.notch-right-top { right: -12px; bottom: -12px; }
+.notch-left-bottom { left: -12px; top: -12px; }
+.notch-right-bottom { right: -12px; top: -12px; }
 
-.barcode-bars {
-  height: 28px;
-  width: 170px;
-  margin: 0 auto 3px;
+/* --- เนื้อหาครึ่งบน --- */
+.tent-stripes {
+  height: 20px;
   background: repeating-linear-gradient(
     90deg,
-    var(--wine-dark) 0px, var(--wine-dark) 2px,
-    transparent 2px, transparent 5px,
-    var(--wine-dark) 5px, var(--wine-dark) 9px,
-    transparent 9px, transparent 11px,
-    var(--wine-dark) 11px, var(--wine-dark) 12px,
-    transparent 12px, transparent 16px
+    var(--wine-dark) 0px,
+    var(--wine-dark) 18px,
+    var(--paper-light) 18px,
+    var(--paper-light) 36px
   );
+  opacity: 0.92;
 }
 
-.barcode-num {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--wine-mid);
-  font-weight: 700;
+.top-content {
+  padding: 18px 24px 14px;
+  text-align: center;
 }
 
-.admit-row span {
-  display: block;
-  font-size: 14px;
+.route-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream-soft);
+  border: 1px solid var(--beige-warm);
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+}
+
+.route-point {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.route-code {
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: 3px;
   color: var(--wine-dark);
+  letter-spacing: 1px;
 }
 
-.admit-row small {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 1px;
+.route-point small,
+.route-mid small {
+  font-size: 10px;
   color: #6b5349;
-  margin-top: 2px;
+}
+
+.route-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.route-dots {
+  font-size: 11px;
+  color: var(--wine-mid);
+  letter-spacing: 2px;
 }
 
 .hero-title-wrap {
-  margin: 18px 0 12px;
-  padding: 12px 0;
+  padding: 10px 0 12px;
   border-top: 1px dashed var(--beige-warm);
   border-bottom: 1px dashed var(--beige-warm);
+  margin-bottom: 12px;
+}
+
+.admit-tag {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--wine-mid);
+  margin-bottom: 4px;
 }
 
 .hero-title {
@@ -157,15 +207,9 @@ body {
 
 .hero-sub {
   font-family: 'Great Vibes', cursive;
-  font-size: 25px;
+  font-size: 27px;
   color: var(--wine-mid);
-  margin-top: 4px;
-}
-
-.starburst {
-  font-size: 22px;
-  color: var(--beige-warm);
-  margin: 6px 0;
+  margin-top: 2px;
 }
 
 .fine-print {
@@ -178,7 +222,6 @@ body {
 
 .tear-hint-label {
   display: block;
-  text-align: center;
   font-family: 'Caveat', cursive;
   font-size: 15.5px;
   color: var(--wine-mid);
@@ -186,119 +229,74 @@ body {
   transition: opacity 0.25s ease;
 }
 
-/* แนวรอยปรุและรอยฉีกกระดาษผ่ากลางใบเดียวกัน */
-.tear-seam {
+/* --- เส้นปรุและจุดลากตรงแนวรอยต่อพอดี --- */
+.seam-overlay {
   position: relative;
-  height: 18px;
-  margin: 0 14px;
-  display: flex;
-  align-items: center;
-  z-index: 5;
+  height: 0;
+  margin: 0 16px;
+  z-index: 10;
 }
-
-.notch {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  background: #3b1218;
-  border-radius: 50%;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
-}
-
-.notch-left { left: -26px; }
-.notch-right { right: -26px; }
 
 .perf-line {
-  width: 100%;
-  border-top: 2.5px dashed var(--wine-mid);
-  opacity: 0.85;
-  position: relative;
-  z-index: 2;
-}
-
-/* รอยแยกกระดาษเล็กๆ แนวเดียวกับเส้นปรุตอนฉีก */
-.tear-ripped-gap {
   position: absolute;
   left: 0;
-  top: 50%;
-  width: 0%;
-  height: 0px;
-  transform: translateY(-50%);
-  background: #3b1218;
-  z-index: 3;
-  pointer-events: none;
+  right: 0;
+  top: -1px;
+  border-top: 2px dashed var(--wine-mid);
+  opacity: 0.85;
 }
 
 .tear-cursor {
   position: absolute;
   left: 0%;
-  top: 50%;
+  top: 0;
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: var(--wine-dark);
   border: 2px solid var(--paper-light);
   transform: translate(-50%, -50%) scale(0.85);
-  opacity: 0.55;
-  z-index: 7;
+  opacity: 0.6;
   transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
-.single-ticket.active .tear-cursor {
+.ticket-assembly.active .tear-cursor {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.15);
 }
 
-/* ครึ่งล่างของตั๋ว (สีกระดาษเดียวกันและต่อกันสนิทก่อนฉีก) */
-.ticket-half-bottom {
-  padding: 14px 24px 22px;
+/* --- เนื้อหาครึ่งล่าง (Ticket Stub) --- */
+.bottom-content {
+  padding: 16px 24px 20px;
   text-align: center;
-  background: var(--paper-light);
-  border-radius: 0 0 12px 12px;
-  transform-origin: top left;
-  transition: transform 0.08s linear, box-shadow 0.35s ease, border-radius 0.35s ease;
 }
 
-.ticket-half-bottom.released {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-radius 0.35s ease;
-  transform: translateY(22px) rotate(-2deg);
-  border-radius: 10px;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-}
-
-.stub-badge {
-  display: inline-block;
-  background: rgba(199, 183, 163, 0.45);
-  color: var(--wine-dark);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 3px 10px;
-  border-radius: 3px;
-  margin-bottom: 6px;
-}
-
-.stub-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 30px;
-  font-weight: 400;
-  color: var(--wine-dark);
-}
-
-.stub-names {
-  font-size: 14px;
-  color: #4f3b35;
+.stub-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
   margin-bottom: 12px;
+  text-align: center;
+}
+
+.stub-meta-row small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #6b5349;
+}
+
+.stub-meta-row strong {
+  font-size: 14px;
+  color: var(--wine-dark);
 }
 
 .stamp-box {
   background: var(--cream-soft);
   border: 1.5px solid var(--wine-mid);
-  border-radius: 4px;
-  padding: 10px 8px;
-  margin-bottom: 10px;
+  border-radius: 6px;
+  padding: 9px 8px;
+  margin-bottom: 12px;
 }
 
 .stamp-label {
@@ -313,7 +311,7 @@ body {
   display: block;
   font-size: 16px;
   color: var(--wine-dark);
-  margin: 3px 0;
+  margin: 2px 0;
   letter-spacing: 0.5px;
 }
 
@@ -323,10 +321,30 @@ body {
   color: #6b5349;
 }
 
-.stub-footer {
-  font-family: 'Caveat', cursive;
-  font-size: 19px;
-  color: var(--wine-dark);
+.barcode-wrap {
+  margin-top: 4px;
+}
+
+.barcode-bars {
+  height: 24px;
+  width: 175px;
+  margin: 0 auto 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--wine-dark) 0px, var(--wine-dark) 2px,
+    transparent 2px, transparent 5px,
+    var(--wine-dark) 5px, var(--wine-dark) 9px,
+    transparent 9px, transparent 11px,
+    var(--wine-dark) 11px, var(--wine-dark) 12px,
+    transparent 12px, transparent 16px
+  );
+}
+
+.barcode-num {
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  color: var(--wine-mid);
+  font-weight: 700;
 }
 
 /* --- การ์ดหางตั๋วที่เด้งขึ้นมาอยู่ด้านหน้าจอหลังฉีกขาดจนหมด --- */

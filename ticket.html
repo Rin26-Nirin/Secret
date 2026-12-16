@@ -6,7 +6,7 @@
   <title>Be Mine Ticket</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="ticket.css" />
 </head>
 <body>
@@ -14,126 +14,112 @@
   <main class="ticket-stage">
     <a href="index.html" class="back-link">← Back to letter</a>
 
-    <!-- กล่องกติกาเวลาไทยให้เอเลน่าอ่านก่อนฉีก -->
-    <div class="rule-banner">
-      <strong>READ BEFORE YOU TEAR (THAILAND TIME • UTC+7)</strong>
-      <p>
-        The exact moment you tear this ticket becomes our official anniversary.<br>
-        • Tear <b>before 00:00 TH time</b> → <b>Dec 31</b> (matches our Oct 31 start!)<br>
-        • Wait until <b>after 00:00 TH time</b> → <b>Jan 1</b> (a brand new year!)
+    <!-- กล่องอธิบายสั้นๆ ให้เอเลน่าเลือกวันครบรอบเอง -->
+    <div class="choice-header">
+      <p class="choice-intro">
+        This ticket is yours, Elena. Choose the date you want our story to officially begin:
       </p>
+      <div class="date-choice-buttons">
+        <button type="button" class="choice-btn" data-date="31 DEC 2026" data-note="Ending the year as yours (matching Oct 31)">
+          <span class="btn-date">31 DEC 2026</span>
+          <small>Matches our Oct 31 start</small>
+        </button>
+        <button type="button" class="choice-btn" data-date="01 JAN 2027" data-note="Starting a brand new year together">
+          <span class="btn-date">01 JAN 2027</span>
+          <small>First day of the new year</small>
+        </button>
+      </div>
     </div>
 
-    <!-- พื้นที่จับการลากฉีกและแสดงตั๋ว 2 ชิ้นที่ตัดออกจากแผ่นเดียวกันเป๊ะ -->
-    <div class="ticket-assembly" id="tearZone">
+    <!-- ตั๋วใบที่ 1 (ด้านหน้า — สไตล์ฟิล์มภาพแนวนอนเหมือนในเรฟ) -->
+    <section class="cinema-ticket ticket-front">
+      <div class="ticket-main-area photo-film-frame">
+        <!-- รินเปลี่ยนลิงก์รูปตรง src ทีหลังได้เลย (ตอนนี้ใส่โทนฟิล์มวินเทจไว้ให้ก่อน) -->
+        <img
+          src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80"
+          alt="Nirin and Elena memory"
+          class="film-photo"
+        />
+        <span class="film-edge-top">TH • ES • 31.10.2026</span>
+        <span class="film-emblem">BE MINE</span>
+        <span class="film-edge-bottom">ADMIT ONE • LIMITED PASS</span>
+      </div>
 
-      <!-- ชิ้นบน (Top Half) -->
-      <div class="ticket-piece piece-top" id="pieceTop">
-        <div class="ticket-artboard">
-          <div class="tent-stripes"></div>
+      <div class="ticket-divider">
+        <span class="notch-top"></span>
+        <span class="notch-bottom"></span>
+      </div>
 
-          <div class="top-content">
-            <!-- แถบเส้นทางสไตล์เรฟที่ 2 -->
-            <div class="route-strip">
-              <div class="route-point">
-                <span class="route-code">TH</span>
-                <small>Thailand</small>
-              </div>
-              <div class="route-mid">
-                <span class="route-dots">• • • ♥ • • •</span>
-                <small>Since 31 Oct 2026</small>
-              </div>
-              <div class="route-point">
-                <span class="route-code">ES</span>
-                <small>Spain</small>
-              </div>
-            </div>
+      <div class="ticket-stub-side">
+        <span class="vertical-brand">Nirin &amp; Elena</span>
+      </div>
+    </section>
 
-            <div class="hero-title-wrap">
-              <span class="admit-tag">ADMIT ONE • OFFICIAL PASS</span>
-              <h1 class="hero-title">BE MINE</h1>
-              <p class="hero-sub">Nirin &amp; Elena</p>
-            </div>
+    <!-- ตั๋วใบที่ 2 (ด้านหลัง — รายละเอียดตั๋ว + วันที่ที่เอเลน่าเลือก) -->
+    <section class="cinema-ticket ticket-back" id="ticketBack">
+      <div class="ticket-main-area back-grid">
+        <!-- คอลัมน์ซ้าย: ตราประทับเล็ก -->
+        <div class="back-col-stamp">
+          <div class="mini-seal">♥<br>PASS</div>
+        </div>
 
-            <p class="fine-print">
-              Valid across time zones. Once torn, this pass cannot be undone—and officially makes you my girlfriend.
-            </p>
-
-            <span class="tear-hint-label" id="tearHintLabel">tear here • left to right</span>
+        <!-- คอลัมน์กลาง: หัวข้อ รูปย่อ และชื่อสองคน -->
+        <div class="back-col-center">
+          <div class="spaced-title">
+            <span>B E</span>
+            <span>M I N E</span>
           </div>
 
-          <!-- รอยเว้าครึ่งวงกลมซ้าย-ขวา (ครึ่งบน) -->
-          <div class="notch-half notch-left-top"></div>
-          <div class="notch-half notch-right-top"></div>
+          <div class="center-strip-box">
+            <span class="strip-status" id="ticketStatusText">SELECT YOUR DATE ABOVE</span>
+          </div>
+
+          <div class="spaced-subtitle">OFFICIAL GIRLFRIEND PASS</div>
+
+          <div class="names-row">
+            <span>Nirin<br>Phutti</span>
+            <span class="names-right">Elena<br>(Spain)</span>
+          </div>
+        </div>
+
+        <!-- คอลัมน์ขวา: วันที่แนวตั้ง (อัปเดตตามปุ่มที่เอเลน่ากดเลือก) -->
+        <div class="back-col-date">
+          <span class="vertical-date" id="ticketVerticalDate">31.10 — ??</span>
         </div>
       </div>
 
-      <!-- เส้นปรุและจุดลากที่วางอยู่บนรอยต่อตรงกลางพอดี -->
-      <div class="seam-overlay" id="seamOverlay">
-        <div class="perf-line" id="perfLine"></div>
-        <div class="tear-cursor" id="tearCursor"></div>
+      <div class="ticket-divider">
+        <span class="notch-top"></span>
+        <span class="notch-bottom"></span>
       </div>
 
-      <!-- ชิ้นล่าง (Bottom Stub) — ดีไซน์ต่อเนื่องเป็นแผ่นเดียวกับชิ้นบน -->
-      <div class="ticket-piece piece-bottom" id="pieceBottom">
-        <div class="ticket-artboard">
-          <!-- รอยเว้าครึ่งวงกลมซ้าย-ขวา (ครึ่งล่าง) -->
-          <div class="notch-half notch-left-bottom"></div>
-          <div class="notch-half notch-right-bottom"></div>
-
-          <div class="bottom-content">
-            <div class="stub-meta-row">
-              <div>
-                <small>HOLDER</small>
-                <strong>Elena</strong>
-              </div>
-              <div>
-                <small>ISSUED BY</small>
-                <strong>Nirin</strong>
-              </div>
-              <div>
-                <small>STATUS</small>
-                <strong id="stubStatusText">Unclaimed</strong>
-              </div>
-            </div>
-
-            <div class="stamp-box">
-              <span class="stamp-label">OFFICIAL ANNIVERSARY</span>
-              <strong class="stamp-date" id="stubStampDate">WAITING FOR YOUR TEAR...</strong>
-              <small class="stamp-tz">Thailand Time (UTC+7)</small>
-            </div>
-
-            <div class="barcode-wrap">
-              <div class="barcode-bars"></div>
-              <span class="barcode-num">31-10-2026-ELENA</span>
-            </div>
-          </div>
-        </div>
+      <!-- หางตั๋วขวาสุด: บาร์โค้ดแนวตั้ง -->
+      <div class="ticket-stub-side barcode-side">
+        <div class="vertical-barcode"></div>
+        <span class="vertical-code">31102026ELENA</span>
       </div>
-
-    </div>
+    </section>
   </main>
 
-  <!-- การ์ดหางตั๋วที่เด้งขึ้นมาอยู่ด้านหน้าจอหลังฉีกขาดจนหมด -->
+  <!-- การ์ดเด้งขึ้นมาตรงกลางจอหลังเอเลน่ากดเลือกวันครบรอบแล้ว -->
   <div class="claimed-overlay" id="claimedOverlay" aria-hidden="true">
-    <div class="claimed-card" id="claimedCard">
-      <div class="claimed-top-ribbon">RESERVED FOR ELENA</div>
-      <span class="claimed-badge">OFFICIALLY ACCEPTED</span>
-      <h2 class="claimed-title">Official Girlfriend Pass</h2>
-      <p class="claimed-names">Holder: <strong>Elena</strong> • Issued by: <strong>Nirin</strong></p>
+    <div class="claimed-card">
+      <div class="claimed-top-ribbon">OFFICIALLY YOURS ♥</div>
+      <h2 class="claimed-title">Our Anniversary Is Set</h2>
+      <p class="claimed-names"><strong>Nirin</strong> &amp; <strong>Elena</strong></p>
 
       <div class="claimed-time-box">
-        <span class="claimed-time-label">OFFICIAL ANNIVERSARY TIMESTAMP</span>
-        <strong class="claimed-time-value" id="claimedTimestamp">-- --- ---- • --:-- TH</strong>
-        <small class="claimed-tz-note">Recorded in Thailand Time (UTC+7)</small>
+        <span class="claimed-time-label">CHOSEN ANNIVERSARY DATE</span>
+        <strong class="claimed-time-value" id="chosenDateDisplay">31 DEC 2026</strong>
+        <small class="claimed-tz-note" id="chosenNoteDisplay">Ending the year as yours</small>
       </div>
 
-      <!-- ช่องข้อความของริน เดี๋ยวรินมาพิมพ์เติมทีหลัง -->
+      <!-- ช่องข้อความส่วนตัวของริน เดี๋ยวรินมาพิมพ์เติมทีหลัง -->
       <div class="popup-custom-note" id="popupCustomNote">
         <p>[YOUR MESSAGE FOR ELENA HERE — Edit this text later whenever you're ready.]</p>
       </div>
 
-      <p class="claimed-save-hint">Screenshot this ticket &amp; send it to Nirin</p>
+      <p class="claimed-save-hint">Screenshot this &amp; send it to Nirin 💌</p>
       <button type="button" class="btn-close-popup" id="closePopupBtn">View on Ticket</button>
     </div>
   </div>
